@@ -104,6 +104,8 @@ elif [[ $1 == pr && $2 == checks ]]; then
   [[ ${GATE_MODE:-} != ghfail ]] || exit 1
   case ${GATE_MODE:-} in
     pending) echo '[{"bucket":"pending","name":"Hook Tests"},{"bucket":"pass","name":"Java Tests"},{"bucket":"pass","name":"Deploy Image"}]' ;;
+    stability-pending) echo '[{"bucket":"pending","name":"renovate/stability-days"},{"bucket":"pass","name":"Hook Tests"},{"bucket":"pass","name":"Java Tests"},{"bucket":"pass","name":"Deploy Image"}]' ;;
+    stability-fail) echo '[{"bucket":"fail","name":"renovate/stability-days"},{"bucket":"pass","name":"Hook Tests"},{"bucket":"pass","name":"Java Tests"},{"bucket":"pass","name":"Deploy Image"}]' ;;
     other-pending) echo '[{"bucket":"pending","name":"other/check"},{"bucket":"pass","name":"Hook Tests"},{"bucket":"pass","name":"Java Tests"},{"bucket":"pass","name":"Deploy Image"}]' ;;
     fail) echo '[{"bucket":"fail","name":"Hook Tests"},{"bucket":"pass","name":"Java Tests"},{"bucket":"pass","name":"Deploy Image"}]' ;;
     missing-hook) echo '[{"bucket":"pass","name":"Java Tests"},{"bucket":"pass","name":"Deploy Image"}]' ;;
@@ -116,6 +118,8 @@ GH
 chmod +x "$TMP/bin/gh"
 gate="$ROOT/.claude/skills/land-pr/scripts/merge-gate.sh"
 check 'merge gate accepts the required hook, Java, and image checks' 0 env PATH="$TMP/bin:$PATH" bash "$gate" 1 abc123
+check 'merge gate allows pending stability-days' 0 env GATE_MODE=stability-pending PATH="$TMP/bin:$PATH" bash "$gate" 1 abc123
+check 'merge gate blocks failed stability-days' 1 env GATE_MODE=stability-fail PATH="$TMP/bin:$PATH" bash "$gate" 1 abc123
 check 'merge gate blocks other pending checks' 1 env GATE_MODE=other-pending PATH="$TMP/bin:$PATH" bash "$gate" 1 abc123
 for mode in missing-hook missing-java missing-deploy pending fail head ghfail; do
   check "merge gate blocks $mode" 1 env GATE_MODE="$mode" PATH="$TMP/bin:$PATH" bash "$gate" 1 abc123
@@ -128,7 +132,7 @@ exit 0
 DOCKER
 chmod +x "$TMP/bin/docker"
 check 'mvn uses init and exec' 0 env DOCKER_ARGS="$TMP/docker-args" XDG_CACHE_HOME="$TMP/cache" PATH="$TMP/bin:$PATH" bash "$ROOT/scripts/mvn.sh" validate
-grep -Fxq run "$TMP/docker-args" && grep -Fxq -- --init "$TMP/docker-args" && grep -Fxq -- --rm "$TMP/docker-args" && grep -Fxq maven:3-eclipse-temurin-8 "$TMP/docker-args" && [[ -d $TMP/cache/reversi4colorjava/m2-jdk8 ]] || { echo 'FAIL - Maven did not use the Java 8 image and cache'; FAIL=$((FAIL+1)); }
+grep -Fxq run "$TMP/docker-args" && grep -Fxq -- --init "$TMP/docker-args" && grep -Fxq -- --rm "$TMP/docker-args" && grep -Fxq maven:3-eclipse-temurin-25 "$TMP/docker-args" && [[ -d $TMP/cache/reversi4colorjava/m2-jdk25 ]] || { echo 'FAIL - Maven did not use the Java 25 image and cache'; FAIL=$((FAIL+1)); }
 
 # Interrupting check.sh must stop every process below it, including one that starts
 # while the tree is being stopped. The stand-in for the hook tests keeps starting some.

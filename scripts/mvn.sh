@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-jdk=8
+jdk=25
 if ! command -v docker >/dev/null 2>&1; then echo 'scripts/mvn.sh requires Docker to run Maven' >&2; exit 2; fi
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cache_root=${XDG_CACHE_HOME:-$HOME/.cache}

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository is a Java 8 web app for four-color Reversi, built with Maven and Servlets. The browser sends requests to `POST /FrontController`. The response is JSON containing a list of callbacks for the browser.
+This repository is a Java 25 web app for four-color Reversi, built with Maven and Servlets. The browser sends requests to `POST /FrontController`. The response is JSON containing a list of callbacks for the browser.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - Tests are in `src/jp/gr/java_conf/yuta_yoshinaga/reversi4color/test/`, in the `jp.gr.java_conf.yuta_yoshinaga.reversi4color.test` package.
 - `pom.xml` excludes that package from main compilation and includes it for test compilation. Surefire fails the build when it finds no tests.
 - Put new test classes in the same package and end their names with `Test.java`.
-- Use Java 8 syntax and APIs only.
+- Use Java 25 syntax and APIs.
 - Many existing tests use `flag = false; if (cond) flag = true; assertTrue(flag);`. A false condition still fails, but the failure does not show expected and actual values. New tests should compare values with `assertEquals`.
 - Some existing tests, such as `testReversiPlayCpu`, `testReset`, and `testGetNextCol` in `ReversiPlayTest.java`, set `flag = true` and then assert it. They fail only when the call throws, but they still count toward coverage. Do not rely on them as a check of behavior.
 - Keep tests deterministic. Use `ReversiPlay.setR` when a test needs a fixed random source.
@@ -56,6 +56,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 
 ## Git workflow
 
+- Renovate opens pull requests against `develop` every Monday from 00:00 to 09:00 Asia/Tokyo, waits 7 days after release, and never automerges. Major `com.heroku:webapp-runner` updates are disabled because Tomcat 11 also needs `jakarta.servlet-api` 6.1. Updates to `jakarta.servlet:jakarta.servlet-api` are limited to versions below 6.1 because Tomcat 10.1 implements Servlet 6.0; major `eclipse-temurin` and `maven` Docker updates are disabled because a new JDK line also changes `pom.xml` and `scripts/mvn.sh`. Re-enable each update when its related migration or synchronized change is ready. Updates to `.github/workflows/release-tag.yml` are grouped separately because pull request checks cannot verify them.
 - `develop` is the default branch and the pull request target.
 - The commit hook runs tests once when Java files or `pom.xml` are staged and `git commit` is run by itself. It tests only the staged index and does not report unstaged Java changes. When Java or `pom.xml` changes exist, it refuses a commit joined with commands that may change files, such as `git add`. Run `git add` first, then run `git commit` by itself.
 - `dele-receipt` checks Go and frontend code only. Use `scripts/check.sh` for Java changes.
