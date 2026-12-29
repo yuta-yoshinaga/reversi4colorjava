@@ -34,6 +34,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - CPU moves use `java.util.Random`. `ReversiPlay.setR` can replace the random source for a test.
 - The page is in `WebContent/`. `index.html` loads `func.min.js` and `ReversiSetting.min.js`, so a change to `func.js` or `ReversiSetting.js` has no effect until its `.min.js` file is updated too.
 - Render runs the root `Dockerfile` in two services: `develop` deploys to `reversi4colorjava-dev`, and `master` deploys to `reversi4colorjava`. The game lives in server memory, so deployments and free-plan sleeps end active games. When changing `Dockerfile`, run `docker build -t reversi4colorjava .` and `scripts/smoke-image.sh reversi4colorjava`.
+- Both Render services have the same Build Filters: `Dockerfile`, `.dockerignore`, `pom.xml`, `src/**`, and `WebContent/**`. A push that changes none of these does not deploy, and Render reports no error. `render services update` removes Build Filters not named in the command, so always pass `--health-check-path /` and every `--build-filter-path`, and compare the settings before and after. When the image starts to use another file, add its path to both services and to this list.
 
 ## Testing
 
