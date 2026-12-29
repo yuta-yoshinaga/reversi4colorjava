@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests", ":semanticCommitTypeAll(chore)"],
+  "baseBranchPatterns": ["develop"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* 0-8 * * 1"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "automerge": false,
+  "vulnerabilityAlerts": { "enabled": false },
+  "packageRules": [
+    {
+      "description": "Group small updates to reduce pull requests",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "groupName": "non-major updates",
+      "groupSlug": "non-major"
+    },
+    {
+      "description": "Release tags cannot be checked in pull requests",
+      "matchFileNames": [".github/workflows/release-tag.yml"],
+      "groupName": "release actions",
+      "groupSlug": "release-actions"
+    },
+    {
+      "description": "Tomcat 11 also needs jakarta.servlet-api 6.1",
+      "matchPackageNames": ["com.heroku:webapp-runner"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Tomcat 10.1 implements Servlet 6.0",
+      "matchPackageNames": ["jakarta.servlet:jakarta.servlet-api"],
+      "allowedVersions": "<6.1"
+    },
+    {
+      "description": "A new JDK line also changes pom.xml and scripts/mvn.sh",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["eclipse-temurin", "maven"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
