@@ -503,6 +503,29 @@ public class ReversiSetting implements Serializable
 	///	@date			2017.10.20
 	///
 	////////////////////////////////////////////////////////////////////////////////
+	/// @brief 設定値が有効な範囲か確認
+	/// @return 全項目が有効な場合は true
+	public boolean checkValues() {
+		return (this.mMode == ReversiConst.DEF_MODE_ONE || this.mMode == ReversiConst.DEF_MODE_TWO)
+				&& this.mType >= ReversiConst.DEF_TYPE_EASY && this.mType <= ReversiConst.DEF_TYPE_HARD
+				&& this.mPlayer >= ReversiConst.REVERSI_STS_BLACK && this.mPlayer <= ReversiConst.REVERSI_STS_RED
+				&& this.mAssist >= ReversiConst.DEF_ASSIST_OFF && this.mAssist <= ReversiConst.DEF_ASSIST_ON
+				&& this.mGameSpd >= ReversiConst.DEF_GAME_SPD_FAST && this.mGameSpd <= ReversiConst.DEF_GAME_SPD_SLOW
+				&& this.mEndAnim >= ReversiConst.DEF_END_ANIM_OFF && this.mEndAnim <= ReversiConst.DEF_END_ANIM_ON
+				&& this.mMasuCnt >= ReversiConst.DEF_MASU_CNT_6_VAL && this.mMasuCnt <= ReversiConst.DEF_MASU_CNT_MAX_VAL
+				&& this.mEndDrawInterVal >= 0 && this.mEndInterVal >= 0
+				&& isValidColor(this.mPlayerColor1) && isValidColor(this.mPlayerColor2)
+				&& isValidColor(this.mPlayerColor3) && isValidColor(this.mPlayerColor4)
+				&& isValidColor(this.mBackGroundColor) && isValidColor(this.mBorderColor);
+	}
+
+	/// @brief 色文字列の有効性を確認
+	/// @param[in] color 色文字列
+	/// @return 有効な場合は true
+	private static boolean isValidColor(String color) {
+		return color != null && color.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 64;
+	}
+
 	public ReversiSetting()
 	{
 		this.reset();

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check the page, session game flow, and graceful shutdown.
+# Check the page, session game flow, cache headers, and shutdown.
 # Usage: smoke-image.sh <image>
 set -euo pipefail
 
@@ -20,29 +20,52 @@ fail() { echo "smoke-image: $1" >&2; exit 1; }
 id=$(docker run -d --tmpfs /tmp:mode=1777 --memory=512m --cpus=0.5 -p 127.0.0.1::8080 "$image")
 base="http://$(docker port "$id" 8080/tcp | head -n 1)"
 cookie=$(mktemp)
+get_with_retry() { curl -fsS --max-time 10 --retry 10 --retry-delay 1 --retry-all-errors "$@"; }
 
-get_with_retry() {
-  curl -fsS --max-time 10 --retry 10 --retry-delay 1 --retry-all-errors "$@"
-}
 page=$(get_with_retry -c "$cookie" -b "$cookie" "$base/")
 [[ $page == *reversi_field* ]] || fail 'root page contains reversi_field'
-script=$(curl -fsS --max-time 10 "$base/js/func.min.js")
+script_headers=$(mktemp)
+script=$(curl -fsS --max-time 10 -D "$script_headers" "$base/js/func.min.js")
 [[ $script == *reversiPlay* ]] || fail 'js/func.min.js contains reversiPlay'
-last_modified=$(curl -fsSI --max-time 10 "$base/js/func.min.js" | tr -d '\r' | grep -i '^last-modified:') || fail 'js/func.min.js has Last-Modified'
-[[ $last_modified != *' 1980 '* ]] || fail 'js/func.min.js is not dated 1980'
+[[ $(curl -sSI --max-time 10 "$base/" | tr -d '\r' | grep -i '^cache-control:' | tail -n 1) == 'Cache-Control: no-cache' ]] || fail 'root has Cache-Control: no-cache'
+grep -qi '^cache-control: no-cache' "$script_headers" || fail 'js/func.min.js has Cache-Control: no-cache'
+last_modified=$(tr -d '\r' < "$script_headers" | awk 'BEGIN{IGNORECASE=1} /^Last-Modified:/ {sub(/^[^:]*: /, ""); print; exit}')
+[[ -n $last_modified && $last_modified != *'1980'* ]] || fail 'js/func.min.js Last-Modified is not 1980'
+rm -f "$script_headers"
 
-reset=$(curl -fsS --max-time 10 -c "$cookie" -b "$cookie" -d 'func=reset' "$base/FrontController")
-[[ $reset == *'[SUCCESS]'* ]] || fail 'reset succeeds'
-[[ $reset == *'プレイヤー4 = 4'* ]] || fail 'a new game has four players'
-# On the default 12x12 board, y=2 x=4 is a legal first move for black.
-play=$(curl -fsS --max-time 10 -c "$cookie" -b "$cookie" -d 'func=reversiPlay&y=2&x=4' "$base/FrontController")
-[[ $play == *'[SUCCESS]'* && $play == *DrawSingle* ]] || fail 'the first move succeeds and draws'
-invalid=$(curl -fsS --max-time 10 -c "$cookie" -b "$cookie" -d 'func=reversiPlay&y=2&x=4' "$base/FrontController")
-[[ $invalid == *'そのマスには置けません'* ]] || fail 'a repeated move is refused'
+fresh=$(mktemp)
+status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -c "$fresh" -b "$fresh" -d 'func=reversiPlay&y=1&x=3' "$base/FrontController")
+[[ $status == 409 ]] || fail 'new session reversiPlay returns 409'
+status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -c "$fresh" -b "$fresh" -d 'func=reset' "$base/FrontController")
+[[ $status == 409 ]] || fail 'new session reset returns 409'
+rm -f "$fresh"
+para='{"mMode":1,"mType":2,"mPlayer":1,"mAssist":1,"mGameSpd":0,"mEndAnim":1,"mMasuCntMenu":0,"mMasuCnt":8,"mPlayCpuInterVal":0,"mPlayDrawInterVal":0,"mEndDrawInterVal":100,"mEndInterVal":500,"mTheme":"Cerulean","mPlayerColor1":"#000000","mPlayerColor2":"#ffffff","mPlayerColor3":"#0000ff","mPlayerColor4":"#ff0000","mBackGroundColor":"#00ff00","mBorderColor":"#000000"}'
+cookie_headers=$(mktemp)
+start=$(curl -fsS --max-time 10 -D "$cookie_headers" -c "$cookie" -b "$cookie" --data-urlencode 'func=setSetting' --data-urlencode "para=$para" "$base/FrontController")
+[[ $start == *'[SUCCESS]'* ]] || fail 'setSetting succeeds'
+[[ $start == *'プレイヤー4 = 4'* ]] || fail 'a new game has four players'
+set_cookie=$(tr -d '\r' < "$cookie_headers" | grep -i '^Set-Cookie: JSESSIONID=' | head -n 1)
+[[ $set_cookie == *HttpOnly* && $set_cookie == *SameSite=Lax* && $set_cookie != *Secure* ]] || fail 'plain session cookie has HttpOnly and SameSite=Lax without Secure'
+rm -f "$cookie_headers"
+forwarded_cookie=$(mktemp)
+forwarded_headers=$(mktemp)
+forwarded_start=$(curl -fsS --max-time 10 -D "$forwarded_headers" -c "$forwarded_cookie" -b "$forwarded_cookie" -H 'X-Forwarded-Proto: https' --data-urlencode 'func=setSetting' --data-urlencode "para=$para" "$base/FrontController")
+[[ $forwarded_start == *'[SUCCESS]'* ]] || fail 'forwarded setSetting succeeds'
+forwarded_set_cookie=$(tr -d '\r' < "$forwarded_headers" | grep -i '^Set-Cookie: JSESSIONID=' | head -n 1)
+[[ $forwarded_set_cookie == *HttpOnly* && $forwarded_set_cookie == *SameSite=Lax* && $forwarded_set_cookie == *Secure* ]] || fail 'forwarded session cookie has Secure'
+rm -f "$forwarded_cookie" "$forwarded_headers"
+external_status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -c "$cookie" -b "$cookie" -H 'Origin: https://example.com' -d 'func=reset' "$base/FrontController")
+[[ $external_status == 403 ]] || fail 'external Origin reset returns 403'
+local_status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -c "$cookie" -b "$cookie" -H "Origin: https://$(docker port "$id" 8080/tcp | head -n 1)" -d 'func=reset' "$base/FrontController")
+[[ $local_status != 403 ]] || fail 'same Host Origin reset is allowed'
+play=$(curl -fsS --max-time 10 -c "$cookie" -b "$cookie" -d 'func=reversiPlay&y=1&x=3' "$base/FrontController")
+[[ $play == *'[SUCCESS]'* && $play == *DrawSingle* ]] || fail 'the first move y=1 x=3 succeeds and draws'
+invalid=$(curl -fsS --max-time 10 -c "$cookie" -b "$cookie" -d 'func=reversiPlay&y=1&x=3' "$base/FrontController")
+[[ $invalid == *'そのマスには置けません'* ]] || fail 'repeated move is refused'
 
-start=$(date +%s)
+start_time=$(date +%s)
 docker stop --time 10 "$id" >/dev/null
-elapsed=$(( $(date +%s) - start ))
+elapsed=$(( $(date +%s) - start_time ))
 [[ $elapsed -le 10 ]] || fail 'container stops within 10 seconds'
 exit_code=$(docker inspect -f '{{.State.ExitCode}}' "$id")
 [[ $exit_code != 137 ]] || fail 'container exits without SIGKILL'

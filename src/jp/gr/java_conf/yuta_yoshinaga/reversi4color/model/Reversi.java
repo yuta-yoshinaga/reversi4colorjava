@@ -2389,7 +2389,7 @@ public class Reversi implements Serializable
 	public int getMasuSts(int y,int x)
 	{
 		int ret = -1;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0) ret = this.mMasuSts[y][x];
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0) ret = this.mMasuSts[y][x];
 		return ret;
 	}
 
@@ -2406,7 +2406,7 @@ public class Reversi implements Serializable
 	public int getMasuStsOld(int y, int x)
 	{
 		int ret = -1;
-		if (this.checkPara(y, 0, this.mMasuCnt) == 0 && this.checkPara(x, 0, this.mMasuCnt) == 0) ret = this.mMasuStsOld[y][x];
+		if (this.checkPara(y, 0, this.mMasuCnt - 1) == 0 && this.checkPara(x, 0, this.mMasuCnt - 1) == 0) ret = this.mMasuStsOld[y][x];
 		return ret;
 	}
 
@@ -2424,7 +2424,7 @@ public class Reversi implements Serializable
 	public int getMasuStsEna(int color,int y,int x)
 	{
 		int ret = 0;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsEnaB[y][x];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsEnaW[y][x];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsEnaL[y][x];
@@ -2447,7 +2447,7 @@ public class Reversi implements Serializable
 	public int getMasuStsCnt(int color,int y,int x)
 	{
 		int ret = -1;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsCntB[y][x];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsCntW[y][x];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsCntL[y][x];
@@ -2591,7 +2591,7 @@ public class Reversi implements Serializable
 	public ReversiPoint getPoint(int color,int num)
 	{
 		ReversiPoint ret = null;
-		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt)) == 0){
+		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt) - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuPointB[num];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuPointW[num];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuPointL[num];
@@ -2655,7 +2655,7 @@ public class Reversi implements Serializable
 	public int getPassEna(int color,int y,int x)
 	{
 		int ret = 0;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsPassB[y][x];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsPassW[y][x];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsPassL[y][x];
@@ -2676,7 +2676,7 @@ public class Reversi implements Serializable
 	public ReversiHistory getHistory(int num)
 	{
 		ReversiHistory ret = null;
-		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt)) == 0){
+		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt) - 1) == 0){
 			ret = this.mMasuHist[num];
 		}
 		return ret;
@@ -2711,7 +2711,7 @@ public class Reversi implements Serializable
 	public ReversiAnz getPointAnz(int color,int y,int x)
 	{
 		ReversiAnz ret = null;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsAnzB[y][x];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsAnzW[y][x];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsAnzL[y][x];
@@ -2760,7 +2760,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == 0 && x == (this.mMasuCnt-2)){
-			for(loop = x,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = x,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(y,loop) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(y,loop) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(y,loop) != color) && (this.getMasuSts(y,loop) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2784,7 +2784,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == 0){
-			for(loop = y,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = y,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(loop,x) == color) flg1=1;
 				if(flg1 == 1 && this.getMasuSts(loop,x) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,x) != color) && (this.getMasuSts(loop,x) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2800,7 +2800,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == 1){
-			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop > 0;loop--,loop2++){
+			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop >= 0;loop--,loop2++){
 				if(this.getMasuSts(loop,loop2) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(loop,loop2) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,loop2) != color) && (this.getMasuSts(loop,loop2) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2808,7 +2808,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == (this.mMasuCnt-1)){
-			for(loop = y,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = y,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(loop,x) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(loop,x) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,x) != color) && (this.getMasuSts(loop,x) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2816,7 +2816,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-1) && x == (this.mMasuCnt-2)){
-			for(loop = x,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = x,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(y,loop) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(y,loop) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(y,loop) != color) && (this.getMasuSts(y,loop) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2824,7 +2824,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == (this.mMasuCnt-2)){
-			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop > 0;loop--,loop2--){
+			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop >= 0;loop--,loop2--){
 				if(this.getMasuSts(loop,loop2) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(loop,loop2) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,loop2) != color) && (this.getMasuSts(loop,loop2) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;

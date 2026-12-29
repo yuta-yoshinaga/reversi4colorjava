@@ -339,6 +339,130 @@ class ReversiSettingTest extends ReversiSetting
 	}
 
 	@Test
+	void checkValuesValidatesEveryAllowedRange() {
+		ReversiSetting setting = new ReversiSetting();
+		setting.reset();
+		assertTrue(setting.checkValues());
+		setting.setmMasuCntMenu(-1);
+		setting.setmPlayCpuInterVal(-1);
+		setting.setmPlayDrawInterVal(-1);
+		assertTrue(setting.checkValues());
+
+		setting.setmMode(-1);
+		assertFalse(setting.checkValues());
+		setting.setmMode(ReversiConst.DEF_MODE_ONE);
+		assertTrue(setting.checkValues());
+		setting.setmMode(ReversiConst.DEF_MODE_TWO);
+		assertTrue(setting.checkValues());
+		setting.setmMode(2);
+		assertFalse(setting.checkValues());
+		setting.setmMode(ReversiConst.DEF_MODE_ONE);
+
+		setting.setmType(ReversiConst.DEF_TYPE_EASY - 1);
+		assertFalse(setting.checkValues());
+		setting.setmType(ReversiConst.DEF_TYPE_EASY);
+		assertTrue(setting.checkValues());
+		setting.setmType(ReversiConst.DEF_TYPE_HARD);
+		assertTrue(setting.checkValues());
+		setting.setmType(ReversiConst.DEF_TYPE_HARD + 1);
+		assertFalse(setting.checkValues());
+		setting.setmType(ReversiConst.DEF_TYPE_HARD);
+
+		setting.setmPlayer(0);
+		assertFalse(setting.checkValues());
+		setting.setmPlayer(ReversiConst.REVERSI_STS_BLACK);
+		assertTrue(setting.checkValues());
+		setting.setmPlayer(ReversiConst.REVERSI_STS_WHITE);
+		assertTrue(setting.checkValues());
+		setting.setmPlayer(ReversiConst.REVERSI_STS_RED);
+		assertTrue(setting.checkValues());
+		setting.setmPlayer(5);
+		assertFalse(setting.checkValues());
+		setting.setmPlayer(ReversiConst.REVERSI_STS_BLACK);
+
+		setting.setmAssist(-1);
+		assertFalse(setting.checkValues());
+		setting.setmAssist(ReversiConst.DEF_ASSIST_OFF);
+		assertTrue(setting.checkValues());
+		setting.setmAssist(ReversiConst.DEF_ASSIST_ON);
+		assertTrue(setting.checkValues());
+		setting.setmAssist(2);
+		assertFalse(setting.checkValues());
+		setting.setmAssist(ReversiConst.DEF_ASSIST_ON);
+
+		setting.setmGameSpd(-1);
+		assertFalse(setting.checkValues());
+		setting.setmGameSpd(ReversiConst.DEF_GAME_SPD_FAST);
+		assertTrue(setting.checkValues());
+		setting.setmGameSpd(ReversiConst.DEF_GAME_SPD_SLOW);
+		assertTrue(setting.checkValues());
+		setting.setmGameSpd(3);
+		assertFalse(setting.checkValues());
+		setting.setmGameSpd(ReversiConst.DEF_GAME_SPD_MID);
+
+		setting.setmEndAnim(-1);
+		assertFalse(setting.checkValues());
+		setting.setmEndAnim(ReversiConst.DEF_END_ANIM_OFF);
+		assertTrue(setting.checkValues());
+		setting.setmEndAnim(ReversiConst.DEF_END_ANIM_ON);
+		assertTrue(setting.checkValues());
+		setting.setmEndAnim(2);
+		assertFalse(setting.checkValues());
+		setting.setmEndAnim(ReversiConst.DEF_END_ANIM_ON);
+
+		setting.setmMasuCnt(ReversiConst.DEF_MASU_CNT_6_VAL - 1);
+		assertFalse(setting.checkValues());
+		setting.setmMasuCnt(ReversiConst.DEF_MASU_CNT_6_VAL);
+		assertTrue(setting.checkValues());
+		setting.setmMasuCnt(ReversiConst.DEF_MASU_CNT_MAX_VAL);
+		assertTrue(setting.checkValues());
+		setting.setmMasuCnt(ReversiConst.DEF_MASU_CNT_MAX_VAL + 1);
+		assertFalse(setting.checkValues());
+		setting.setmMasuCnt(7);
+		assertTrue(setting.checkValues());
+		setting.setmMasuCnt(ReversiConst.DEF_MASU_CNT_12_VAL);
+
+		setting.setmEndDrawInterVal(-1);
+		assertFalse(setting.checkValues());
+		setting.setmEndDrawInterVal(0);
+		assertTrue(setting.checkValues());
+		setting.setmEndDrawInterVal(1);
+		assertTrue(setting.checkValues());
+		setting.setmEndDrawInterVal(100);
+		setting.setmEndInterVal(-1);
+		assertFalse(setting.checkValues());
+		setting.setmEndInterVal(0);
+		assertTrue(setting.checkValues());
+		setting.setmEndInterVal(1);
+		assertTrue(setting.checkValues());
+		setting.setmEndInterVal(500);
+
+		String[] colors = { "player1", "player2", "player3", "player4", "background", "border" };
+		for (String color : colors) {
+			setColor(setting, color, "a".repeat(64));
+			assertTrue(setting.checkValues());
+			setColor(setting, color, "a".repeat(65));
+			assertFalse(setting.checkValues());
+			setColor(setting, color, null);
+			assertFalse(setting.checkValues());
+			setColor(setting, color, "#000000");
+			assertTrue(setting.checkValues());
+		}
+	}
+
+	private static void setColor(ReversiSetting setting, String color, String value) {
+		switch (color) {
+		case "player1" -> setting.setmPlayerColor1(value);
+		case "player2" -> setting.setmPlayerColor2(value);
+		case "player3" -> setting.setmPlayerColor3(value);
+		case "player4" -> setting.setmPlayerColor4(value);
+		case "background" -> setting.setmBackGroundColor(value);
+		case "border" -> setting.setmBorderColor(value);
+		default -> throw new IllegalArgumentException(color);
+		}
+	}
+
+	@Test
 	void testReversiSetting() {
 		ReversiSetting tgt = new ReversiSetting();
 		boolean flag = false;

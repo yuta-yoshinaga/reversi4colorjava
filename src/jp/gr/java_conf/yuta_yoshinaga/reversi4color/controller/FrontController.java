@@ -8,10 +8,7 @@
 ///
 /// (c) 2018 Yuta Yoshinaga.
 ///
-/// - 本ソフトウェアの一部又は全てを無断で複写複製（コピー）することは、
-///   著作権侵害にあたりますので、これを禁止します。
-/// - 本製品の使用に起因する侵害または特許権その他権利の侵害に関しては
-///   当方は一切その責任を負いません。
+/// Released under the MIT License. See the LICENSE file for details.
 ///
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -46,8 +43,6 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			コンストラクタ
-	///	@fn				public FrontController()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	/// @see HttpServlet#HttpServlet()
@@ -59,10 +54,8 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			POST
-	///	@fn				protected void doPost(HttpServletRequest request, HttpServletResponse response)
-	///	@param[in]		HttpServletRequest request
-	///	@param[in,out]	HttpServletResponse response
-	///	@return			ありません
+	///	@param[in]		request	HTTPリクエスト
+	///	@param[in,out]	response	HTTPレスポンス
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	/// @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
@@ -71,61 +64,108 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		ResJson resJson = new ResJson();
-
+		resJson.setAuth("");
+		resJson.setCallbacks(new CallbacksJson());
 		HttpSession session = request.getSession(true);
-		ReversiPlay rvPlay = null;
-		if (session.isNew()) {
-			// *** 初めてのアクセス *** //
-			rvPlay = new ReversiPlay();
-			rvPlay.setmDelegate(new ReversiPlayDelegate((ReversiPlayInterface)this));
-			session.setAttribute("rvPlay", rvPlay);
-		} else {
-			rvPlay = (ReversiPlay) session.getAttribute("rvPlay");
-		}
-		if(rvPlay == null) {
-			rvPlay = new ReversiPlay();
-			rvPlay.setmDelegate(new ReversiPlayDelegate((ReversiPlayInterface)this));
-			session.setAttribute("rvPlay", rvPlay);
-		}
-		rvPlay.setmCallbacks(new CallbacksJson());
-
 		String func = request.getParameter("func");
-		System.out.println(func);
-		if (func.equals("setSetting")) {
+		ReversiPlay rvPlay = (ReversiPlay) session.getAttribute("rvPlay");
+		if (rvPlay == null) {
+			rvPlay = GameCookie.read(request);
+			if (rvPlay != null) rvPlay.setmDelegate(new ReversiPlayDelegate((ReversiPlayInterface)this));
+		}
+		if ("setSetting".equals(func) || "resume".equals(func)) {
 			String para = request.getParameter("para");
-			ReversiSetting setting = JSON.decode(para, ReversiSetting.class);
-			System.out.println(para);
-			rvPlay.setmSetting(setting);
-			rvPlay.reset();
-			session.setAttribute("rvPlay", rvPlay);
-			resJson.setAuth("[SUCCESS]");
-		} else if (func.equals("reset")) {
-			rvPlay.reset();
-			session.setAttribute("rvPlay", rvPlay);
-			resJson.setAuth("[SUCCESS]");
-		} else if (func.equals("reversiPlay")) {
-			String y = request.getParameter("y");
-			String x = request.getParameter("x");
-			System.out.println(y);
-			System.out.println(x);
-			rvPlay.reversiPlay(Integer.parseInt(y), Integer.parseInt(x));
-			session.setAttribute("rvPlay", rvPlay);
-			resJson.setAuth("[SUCCESS]");
+			ReversiSetting setting = null;
+			try {
+				if (para != null && !para.trim().isEmpty()) setting = JSON.decode(para, ReversiSetting.class);
+			} catch (RuntimeException ex) {
+				System.out.println("setSetting para could not be interpreted");
+			}
+			if (setting == null || !setting.checkValues()) {
+				response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+			} else {
+				boolean started = rvPlay != null;
+				if (!started) {
+					rvPlay = new ReversiPlay();
+					rvPlay.setmDelegate(new ReversiPlayDelegate((ReversiPlayInterface)this));
+				}
+				rvPlay.setmCallbacks(new CallbacksJson());
+				if (!started || !"resume".equals(func) || !rvPlay.continueGame(setting)) {
+					rvPlay.setmSetting(setting);
+					rvPlay.reset();
+				}
+				saveGame(session, request, response, rvPlay);
+				resJson.setAuth("[SUCCESS]");
+				resJson.setCallbacks(rvPlay.getmCallbacks());
+			}
+		} else if ("redraw".equals(func)) {
+			if (rvPlay == null) {
+				response.setStatus(HttpServletResponse.SC_CONFLICT);
+			} else {
+				rvPlay.setmCallbacks(new CallbacksJson());
+				rvPlay.redraw();
+				saveGame(session, request, response, rvPlay);
+				resJson.setAuth("[SUCCESS]");
+				resJson.setCallbacks(rvPlay.getmCallbacks());
+			}
+		} else if ("undo".equals(func)) {
+			if (rvPlay == null) {
+				response.setStatus(HttpServletResponse.SC_CONFLICT);
+			} else {
+				rvPlay.setmCallbacks(new CallbacksJson());
+				rvPlay.undo();
+				saveGame(session, request, response, rvPlay);
+				resJson.setAuth("[SUCCESS]");
+				resJson.setCallbacks(rvPlay.getmCallbacks());
+			}
+		} else if ("reset".equals(func) || "reversiPlay".equals(func)) {
+			if (rvPlay == null) {
+				response.setStatus(HttpServletResponse.SC_CONFLICT);
+			} else {
+				rvPlay.setmCallbacks(new CallbacksJson());
+				if ("reset".equals(func)) rvPlay.reset();
+				else rvPlay.play(parseCoordinate(request.getParameter("y")), parseCoordinate(request.getParameter("x")));
+				saveGame(session, request, response, rvPlay);
+				resJson.setAuth("[SUCCESS]");
+				resJson.setCallbacks(rvPlay.getmCallbacks());
+			}
 		}
 		response.setContentType("application/json");
 		response.setCharacterEncoding("utf-8");
 
-		resJson.setCallbacks(rvPlay.getmCallbacks());
 		String json = JSON.encode(resJson);
 		System.out.println(json);
 		response.getWriter().append(json);
 	}
 
 	////////////////////////////////////////////////////////////////////////////////
+	/// @brief 対局をセッションと Cookie に保存
+	/// @param[in] session HTTP セッション
+	/// @param[in] request HTTP リクエスト
+	/// @param[in] response HTTP レスポンス
+	/// @param[in] play 対局
+	private static void saveGame(HttpSession session, HttpServletRequest request, HttpServletResponse response, ReversiPlay play) {
+		session.setAttribute("rvPlay", play);
+		GameCookie.write(request, response, play);
+	}
+
+	////////////////////////////////////////////////////////////////////////////////
+	///	@brief			座標パラメータを整数に変換
+	///	@param[in]		value	座標文字列
+	///	@return			整数に変換できない場合は -1
+	////////////////////////////////////////////////////////////////////////////////
+	private static int parseCoordinate(String value) {
+		try {
+			return Integer.parseInt(value);
+		} catch (NumberFormatException ex) {
+			return -1;
+		}
+	}
+
+	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			メッセージダイアログ
-	///	@fn				FuncsJson ViewMsgDlg(String title , String msg)
-	///	@param[in]		String title	タイトル
-	///	@param[in]		String msg		メッセージ
+	///	@param[in]		title	タイトル
+	///	@param[in]		msg		メッセージ
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -143,12 +183,11 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			1マス描画
-	///	@fn				FuncsJson DrawSingle(int y, int x, int sts, int bk, String text)
-	///	@param[in]		int y		Y座標
-	///	@param[in]		int x		X座標
-	///	@param[in]		int sts		ステータス
-	///	@param[in]		int bk		背景
-	///	@param[in]		String text	テキスト
+	///	@param[in]		y		Y座標
+	///	@param[in]		x		X座標
+	///	@param[in]		sts		ステータス
+	///	@param[in]		bk		背景
+	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -169,8 +208,7 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			現在の色メッセージ
-	///	@fn				FuncsJson CurColMsg(String text)
-	///	@param[in]		String text	テキスト
+	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -187,8 +225,7 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			現在のステータスメッセージ
-	///	@fn				FuncsJson CurStsMsg(String text)
-	///	@param[in]		String text	テキスト
+	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -205,8 +242,7 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ウェイト
-	///	@fn				FuncsJson Wait(int time)
-	///	@param[in]		int time	ウェイト時間(msec)
+	///	@param[in]		time	ウェイト時間(msec)
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -218,6 +254,55 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 		funcs.setFunc("Wait");
 		funcs.setParam1(String.valueOf(time));
 		System.out.println("Wait time = " + time);
+		return funcs;
+	}
+
+	////////////////////////////////////////////////////////////////////////////////
+	///	@brief			最後の着手位置
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
+	///	@return			FuncsJson
+	////////////////////////////////////////////////////////////////////////////////
+	public FuncsJson LastMove(int y, int x)
+	{
+		FuncsJson funcs = new FuncsJson();
+		funcs.setFunc("LastMove");
+		funcs.setParam1(String.valueOf(y));
+		funcs.setParam2(String.valueOf(x));
+		System.out.println("LastMove y = " + y + " x = " + x);
+		return funcs;
+	}
+
+	////////////////////////////////////////////////////////////////////////////////
+	///	@brief			着手の一覧
+	///	@param[in]		moves	着手の一覧
+	///	@param[in]		canUndo	待ったができるか
+	///	@return			FuncsJson
+	////////////////////////////////////////////////////////////////////////////////
+	public FuncsJson Moves(String moves, boolean canUndo)
+	{
+		FuncsJson funcs = new FuncsJson();
+		funcs.setFunc("Moves");
+		funcs.setParam1(moves);
+		funcs.setParam2(canUndo ? "1" : "");
+		return funcs;
+	}
+
+	////////////////////////////////////////////////////////////////////////////////
+	///	@brief			対局結果
+	///	@param[in]		winner	勝者の色。引き分けは 0
+	///	@param[in]		player	プレイヤーの色
+	///	@param[in]		level	CPU の強さ
+	///	@return			FuncsJson
+	////////////////////////////////////////////////////////////////////////////////
+	public FuncsJson GameResult(int winner, int player, int level)
+	{
+		FuncsJson funcs = new FuncsJson();
+		funcs.setFunc("GameResult");
+		funcs.setParam1(String.valueOf(winner));
+		funcs.setParam2(String.valueOf(player));
+		funcs.setParam3(String.valueOf(level));
+		System.out.println("GameResult winner = " + winner + " player = " + player + " level = " + level);
 		return funcs;
 	}
 

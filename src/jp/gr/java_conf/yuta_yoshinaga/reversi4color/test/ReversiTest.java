@@ -36,6 +36,18 @@ class ReversiTest extends Reversi
 {
 
 	@Test
+	void boardAccessorsRejectCoordinatesAndIndexesAtBoardSize() {
+		assertEquals(-1, getMasuSts(getmMasuCnt(), 0));
+		assertEquals(-1, getMasuStsOld(getmMasuCnt(), 0));
+		assertEquals(0, getMasuStsEna(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
+		assertEquals(-1, getMasuStsCnt(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
+		assertEquals(0, getPassEna(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
+		assertNull(getPoint(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt() * getmMasuCnt()));
+		assertNull(getHistory(getmMasuCnt() * getmMasuCnt()));
+		assertNull(getPointAnz(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
+	}
+
+	@Test
 	void testGetmMasuSts() {
 		int[][] tgt = this.getmMasuSts();
 		boolean flag = false;

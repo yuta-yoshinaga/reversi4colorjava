@@ -8,10 +8,7 @@
 ///
 /// (c) 2018 Yuta Yoshinaga.
 ///
-/// - 本ソフトウェアの一部又は全てを無断で複写複製（コピー）することは、
-///   著作権侵害にあたりますので、これを禁止します。
-/// - 本製品の使用に起因する侵害または特許権その他権利の侵害に関しては
-///   当方は一切その責任を負いません。
+/// Released under the MIT License. See the LICENSE file for details.
 ///
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -26,9 +23,8 @@ public interface ReversiPlayInterface
 {
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			メッセージダイアログ
-	///	@fn				FuncsJson ViewMsgDlg(String title , String msg)
-	///	@param[in]		String title	タイトル
-	///	@param[in]		String msg		メッセージ
+	///	@param[in]		title	タイトル
+	///	@param[in]		msg		メッセージ
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -38,12 +34,11 @@ public interface ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			1マス描画
-	///	@fn				FuncsJson DrawSingle(int y, int x, int sts, int bk, String text)
-	///	@param[in]		int y		Y座標
-	///	@param[in]		int x		X座標
-	///	@param[in]		int sts		ステータス
-	///	@param[in]		int bk		背景
-	///	@param[in]		String text	テキスト
+	///	@param[in]		y		Y座標
+	///	@param[in]		x		X座標
+	///	@param[in]		sts		ステータス
+	///	@param[in]		bk		背景
+	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -53,8 +48,7 @@ public interface ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			現在の色メッセージ
-	///	@fn				FuncsJson CurColMsg(String text)
-	///	@param[in]		String text	テキスト
+	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -64,8 +58,7 @@ public interface ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			現在のステータスメッセージ
-	///	@fn				FuncsJson CurStsMsg(String text)
-	///	@param[in]		String text	テキスト
+	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -75,12 +68,34 @@ public interface ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ウェイト
-	///	@fn				FuncsJson Wait(int time)
-	///	@param[in]		int time	ウェイト時間(msec)
+	///	@param[in]		time	ウェイト時間(msec)
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
 	FuncsJson Wait(int time);
+
+	////////////////////////////////////////////////////////////////////////////////
+	///	@brief			最後の着手位置
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
+	///	@return			FuncsJson
+	////////////////////////////////////////////////////////////////////////////////
+	FuncsJson LastMove(int y, int x);
+
+	////////////////////////////////////////////////////////////////////////////////
+	///	@brief			対局結果
+	///	@param[in]		winner	勝者の色。引き分けは 0
+	///	@param[in]		player	プレイヤーの色
+	///	@param[in]		level	CPU の強さ
+	///	@return			FuncsJson
+	////////////////////////////////////////////////////////////////////////////////
+	FuncsJson GameResult(int winner, int player, int level);
+
+	/// @brief 着手履歴
+	/// @param[in] moves 着手一覧
+	/// @param[in] canUndo 待った可能フラグ
+	/// @return FuncsJson
+	FuncsJson Moves(String moves, boolean canUndo);
 }
