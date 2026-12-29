@@ -7,7 +7,7 @@ argument-hint: "<pr-number>"
 
 # Land PR
 
-The required checks are "Hook Tests" and "Java Tests".
+The required checks are "Hook Tests", "Java Tests", and "Deploy Image".
 
 Run the read-only gate and review its output:
 

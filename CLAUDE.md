@@ -18,6 +18,7 @@ scripts/mvn.sh <args>                # for example: scripts/mvn.sh clean verify
 scripts/shared-hooks.sh sync <sha>   # copy the shared hooks from go_trumpcards
 scripts/shared-hooks.sh check        # compare with scripts/shared-hooks.conf
 scripts/hooks-test.sh                # after editing .claude/ or .agents/
+scripts/smoke-image.sh <image>       # check that a built image serves a game
 scripts/check.sh                     # Java and hook tests in parallel
 ```
 
@@ -32,6 +33,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - `FrontController` implements `ReversiPlayInterface`. `ReversiPlay` calls it through `ReversiPlayDelegate` to collect callback data.
 - CPU moves use `java.util.Random`. `ReversiPlay.setR` can replace the random source for a test.
 - The page is in `WebContent/`. `index.html` loads `func.min.js` and `ReversiSetting.min.js`, so a change to `func.js` or `ReversiSetting.js` has no effect until its `.min.js` file is updated too.
+- Render runs the root `Dockerfile` in two services: `develop` deploys to `reversi4colorjava-dev`, and `master` deploys to `reversi4colorjava`. The game lives in server memory, so deployments and free-plan sleeps end active games. When changing `Dockerfile`, run `docker build -t reversi4colorjava .` and `scripts/smoke-image.sh reversi4colorjava`.
 
 ## Testing
 
@@ -56,7 +58,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - `develop` is the default branch and the pull request target.
 - The commit hook runs tests once when Java files or `pom.xml` are staged and `git commit` is run by itself. It tests only the staged index and does not report unstaged Java changes. When Java or `pom.xml` changes exist, it refuses a commit joined with commands that may change files, such as `git add`. Run `git add` first, then run `git commit` by itself.
 - `dele-receipt` checks Go and frontend code only. Use `scripts/check.sh` for Java changes.
-- `.github/workflows/deploy.yml` starts a Heroku deployment when a pull request into `develop` or `master` is merged. Pushes, pull request creation, and merges need the user's explicit instruction in the current session.
+- A push to `develop` deploys the development Render service. A push to `master` deploys production and creates a version tag and GitHub release. Pushes, pull request creation, and merges need the user's explicit instruction in the current session.
 
 ## Commit message format
 
