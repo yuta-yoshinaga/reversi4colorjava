@@ -10,6 +10,8 @@ import java.util.Random;
 public class ReversiSearch {
 	/// @brief 強い CPU が 1 手に試すマスの数。応答の時間が延びないように、盤の大きさによらず同じにする。
 	private static final int HARD_TRIES = 300_000;
+	/// @brief 大きな盤では全ての手を 1 回試すだけでも遅く、1 回の応答に CPU の手が数百続くことがあるための最低試行数。
+	private static final int MIN_TRIES = 5_000;
 	/// @brief やや強い CPU が 1 手に試すマスの数。
 	private static final int FAIR_TRIES = 40_000;
 	/// @brief 盤の一辺。
@@ -54,9 +56,10 @@ public class ReversiSearch {
 	/// @param[in] moves	置けるマス
 	/// @param[in] color	手番の色
 	/// @param[in] random	乱数
-	/// @param[in] budget	試すマスの数。超えたら終える
+	/// @param[in] budget	試すマスの数。MIN_TRIES 未満なら勝率を試さずランダムに選ぶ
 	/// @return 選んだマス
 	public int best(int[] moves, int color, Random random, int budget) {
+		if (budget < MIN_TRIES) return moves[random.nextInt(moves.length)];
 		int[] points = new int[moves.length];
 		tries = 0;
 		do {

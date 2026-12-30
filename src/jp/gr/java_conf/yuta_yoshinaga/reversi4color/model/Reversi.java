@@ -729,10 +729,6 @@ public class Reversi implements Serializable
 		this.mMasuStsOld	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsEnaB	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntB	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-			}
-		}
 		this.mMasuPointB	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointB[i] = new ReversiPoint();
@@ -740,10 +736,6 @@ public class Reversi implements Serializable
 		this.mMasuPointCntB	= 0;
 		this.mMasuStsEnaW	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntW	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-			}
-		}
 		this.mMasuPointW	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointW[i] = new ReversiPoint();
@@ -751,10 +743,6 @@ public class Reversi implements Serializable
 		this.mMasuPointCntW	= 0;
 		this.mMasuStsEnaL	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntL	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-			}
-		}
 		this.mMasuPointL	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointL[i] = new ReversiPoint();
@@ -762,10 +750,6 @@ public class Reversi implements Serializable
 		this.mMasuPointCntL	= 0;
 		this.mMasuStsEnaR	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntR	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-			}
-		}
 		this.mMasuPointR	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointR[i] = new ReversiPoint();
