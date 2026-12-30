@@ -294,3 +294,14 @@ clear_marker
 result=$(printf '{"tool_input":{"command":"git commit"}}' | (cd "$repo" && PATH="$fakebin:$PATH" JAVA_GATE_TIMEOUT=1 GATE_MARKER="$marker" bash "$gate"))
 [[ $result == *'"permissionDecision":"deny"'* && $result == *'Run scripts/test.sh once first'* ]] || { printf 'timeout did not deny with dependency reason: %s\n' "$result"; exit 1; }
 printf '%s\n' '  ok test timeout denies'
+
+# A list longer than a pipe holds, with a match in its first line: grep -q would leave before the writer ends.
+clear_index
+stage_file scripts/test.sh 'printf "%s\\n" long-list >> "$GATE_MARKER"'
+mkdir -p "$repo/long"
+(cd "$repo/long" && printf 'A%0100d.java\n' $(seq 2000) | xargs touch)
+clear_marker; expect_deny 'cd . && git commit' "$fakebin:$PATH" 'Run git add first, then run git commit by itself.'; expect_count 0
+git -C "$repo" add long
+clear_marker; expect_allow 'git commit' 1 long-list
+rm -rf "$repo/long"
+printf '%s\n' '  ok a long list of changes does not hide Java files'
