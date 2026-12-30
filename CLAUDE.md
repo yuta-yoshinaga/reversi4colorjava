@@ -36,8 +36,8 @@ scripts/check.sh                     # Java and hook tests in parallel
 - `FrontController` implements `ReversiPlayInterface`. `ReversiPlay` calls it through `ReversiPlayDelegate` to collect callback data.
 - EASY and NOR CPU moves use rules; FAIR and HARD CPU moves use ReversiSearch playouts. ReversiSearch uses a fixed number of tries regardless of board size to keep response times bounded. When changing CPU strength, pass the ordering test in `ReversiSearchTest`: each level must win more than 25% against three CPUs one level below. `ReversiPlay.setR` can replace the random source for a test.
 - The page is a copy of reversigo in `WebContent/` and starts with `players: 4`. To change the page, update reversigo and run `scripts/shared-page.sh sync <tag>`.
-- Render runs the root `Dockerfile` in two services: `develop` deploys to `reversi4colorjava-dev`, and `master` deploys to `reversi4colorjava`. Active games are restored from the `reversi-game` cookie after deployments and free-plan sleeps. When changing `Dockerfile`, run `docker build -t reversi4colorjava .` and `scripts/smoke-image.sh reversi4colorjava`.
-- Both Render services have the same Build Filters: `Dockerfile`, `.dockerignore`, `pom.xml`, `src/**`, and `WebContent/**`. A push that changes none of these does not deploy, and Render reports no error. `render services update` removes Build Filters not named in the command, so always pass `--health-check-path /` and every `--build-filter-path`, and compare the settings before and after. When the image starts to use another file, add its path to both services and to this list.
+- Render runs the root `Dockerfile` in the service `reversi4colorjava`, deployed from `master`. There is no development site, so try a change in the local image before a release: `docker run --rm -p 8080:8080 reversi4colorjava`. Active games are restored from the `reversi-game` cookie after deployments and free-plan sleeps. When changing `Dockerfile`, run `docker build -t reversi4colorjava .` and `scripts/smoke-image.sh reversi4colorjava`.
+- The Render service has these Build Filters: `Dockerfile`, `.dockerignore`, `pom.xml`, `src/**`, and `WebContent/**`. A push that changes none of these does not deploy, and Render reports no error. `render services update` removes Build Filters not named in the command, so always pass `--health-check-path /` and every `--build-filter-path`, and compare the settings before and after. When the image starts to use another file, add its path to the service and to this list.
 
 ## Testing
 
@@ -64,7 +64,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - `develop` is the default branch and the pull request target.
 - The commit hook runs tests once when Java files or `pom.xml` are staged and `git commit` is run by itself. It tests only the staged index and does not report unstaged Java changes. When Java or `pom.xml` changes exist, it refuses a commit joined with commands that may change files, such as `git add`. Run `git add` first, then run `git commit` by itself.
 - `dele-receipt` checks Go and frontend code only. Use `scripts/check.sh` for Java changes.
-- A push to `develop` deploys the development Render service. A push to `master` deploys production and creates a version tag and GitHub release. Pushes, pull request creation, and merges need the user's explicit instruction in the current session.
+- A push to `develop` publishes the API documentation and deploys no site. A push to `master` that changes the site deploys production; every push to `master` creates a version tag and GitHub release. Pushes, pull request creation, and merges need the user's explicit instruction in the current session.
 
 ## Commit message format
 
