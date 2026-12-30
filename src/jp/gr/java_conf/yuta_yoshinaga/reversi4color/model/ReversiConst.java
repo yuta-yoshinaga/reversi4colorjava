@@ -32,6 +32,7 @@ public class ReversiConst implements Serializable
 	public static final int DEF_TYPE_EASY = 0;								//!< CPU 弱い
 	public static final int DEF_TYPE_NOR = 1;								//!< CPU 普通
 	public static final int DEF_TYPE_HARD = 2;								//!< CPU 強い
+	public static final int DEF_TYPE_FAIR = 3;								//!< CPU やや強い
 
 	public static final int DEF_COLOR_BLACK = 0;							//!< コマ色 黒
 	public static final int DEF_COLOR_WHITE = 1;							//!< コマ色 白
@@ -53,6 +54,9 @@ public class ReversiConst implements Serializable
 	public static final int DEF_GAME_SPD_MID_VAL2 = 500;					//!< ゲームスピード 普通
 	public static final int DEF_GAME_SPD_SLOW_VAL2 = 1000;					//!< ゲームスピード 遅い
 
+	public static final int DEF_GAME_SPD_FAST_END = 1000;					//!< 終了後に石を並べる時間の上限(msec) 早い
+	public static final int DEF_GAME_SPD_MID_END = 3000;					//!< 終了後に石を並べる時間の上限(msec) 普通
+	public static final int DEF_GAME_SPD_SLOW_END = 6000;					//!< 終了後に石を並べる時間の上限(msec) 遅い
 	public static final int DEF_END_ANIM_OFF = 0;							//!< 終了アニメーション OFF
 	public static final int DEF_END_ANIM_ON = 1;							//!< 終了アニメーション ON
 

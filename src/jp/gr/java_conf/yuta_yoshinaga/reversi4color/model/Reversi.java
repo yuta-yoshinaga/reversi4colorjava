@@ -30,29 +30,21 @@ public class Reversi implements Serializable
 	private int mMasuStsOld[][];										//!< 以前のマスの状態
 	private int mMasuStsEnaB[][];										//!< 黒の置ける場所
 	private int mMasuStsCntB[][];										//!< 黒の獲得コマ数
-	private int mMasuStsPassB[][];										//!< 黒が相手をパスさせる場所
-	private ReversiAnz mMasuStsAnzB[][];								//!< 黒がその場所に置いた場合の解析結果
 	private ReversiPoint mMasuPointB[];									//!< 黒の置ける場所座標一覧
 	private int mMasuPointCntB;											//!< 黒の置ける場所座標一覧数
 	private int mMasuBetCntB;											//!< 黒コマ数
 	private int mMasuStsEnaW[][];										//!< 白の置ける場所
 	private int mMasuStsCntW[][];										//!< 白の獲得コマ数
-	private int mMasuStsPassW[][];										//!< 白が相手をパスさせる場所
-	private ReversiAnz mMasuStsAnzW[][];								//!< 白がその場所に置いた場合の解析結果
 	private ReversiPoint mMasuPointW[];									//!< 白の置ける場所座標一覧
 	private int mMasuPointCntW;											//!< 白の置ける場所座標一覧数
 	private int mMasuBetCntW;											//!< 白コマ数
 	private int mMasuStsEnaL[][];										//!< 青の置ける場所
 	private int mMasuStsCntL[][];										//!< 青の獲得コマ数
-	private int mMasuStsPassL[][];										//!< 青が相手をパスさせる場所
-	private ReversiAnz mMasuStsAnzL[][];								//!< 青がその場所に置いた場合の解析結果
 	private ReversiPoint mMasuPointL[];									//!< 青の置ける場所座標一覧
 	private int mMasuPointCntL;											//!< 青の置ける場所座標一覧数
 	private int mMasuBetCntL;											//!< 青コマ数
 	private int mMasuStsEnaR[][];										//!< 赤の置ける場所
 	private int mMasuStsCntR[][];										//!< 赤の獲得コマ数
-	private int mMasuStsPassR[][];										//!< 赤が相手をパスさせる場所
-	private ReversiAnz mMasuStsAnzR[][];								//!< 赤がその場所に置いた場合の解析結果
 	private ReversiPoint mMasuPointR[];									//!< 赤の置ける場所座標一覧
 	private int mMasuPointCntR;											//!< 赤の置ける場所座標一覧数
 	private int mMasuBetCntR;											//!< 赤コマ数
@@ -163,54 +155,26 @@ public class Reversi implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int[][] getmMasuStsPassB()
-	///	@return			int mMasuStsPassB[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public int[][] getmMasuStsPassB() {
-		return mMasuStsPassB;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsPassB(int[][] mMasuStsPassB)
-	///	@param[in]		int[][] mMasuStsPassB
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsPassB(int[][] mMasuStsPassB) {
-		this.mMasuStsPassB = mMasuStsPassB;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiAnz[][] getmMasuStsAnzB()
-	///	@return			ReversiAnz mMasuStsAnzB[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public ReversiAnz[][] getmMasuStsAnzB() {
-		return mMasuStsAnzB;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsAnzB(ReversiAnz[][] mMasuStsAnzB)
-	///	@param[in]		ReversiAnz[][] mMasuStsAnzB
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsAnzB(ReversiAnz[][] mMasuStsAnzB) {
-		this.mMasuStsAnzB = mMasuStsAnzB;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
 	///	@fn				ReversiPoint[] getmMasuPointB()
@@ -338,54 +302,26 @@ public class Reversi implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int[][] getmMasuStsPassW()
-	///	@return			int mMasuStsPassW[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public int[][] getmMasuStsPassW() {
-		return mMasuStsPassW;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsPassW(int[][] mMasuStsPassW)
-	///	@param[in]		int[][] mMasuStsPassW
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsPassW(int[][] mMasuStsPassW) {
-		this.mMasuStsPassW = mMasuStsPassW;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiAnz[][] getmMasuStsAnzW()
-	///	@return			ReversiAnz mMasuStsAnzW[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public ReversiAnz[][] getmMasuStsAnzW() {
-		return mMasuStsAnzW;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsAnzW(ReversiAnz[][] mMasuStsAnzW)
-	///	@param[in]		ReversiAnz[][] mMasuStsAnzW
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsAnzW(ReversiAnz[][] mMasuStsAnzW) {
-		this.mMasuStsAnzW = mMasuStsAnzW;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
 	///	@fn				ReversiPoint[] getmMasuPointW()
@@ -513,54 +449,26 @@ public class Reversi implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int[][] getmMasuStsPassL()
-	///	@return			int mMasuStsPassL[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public int[][] getmMasuStsPassL() {
-		return mMasuStsPassL;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsPassL(int[][] mMasuStsPassL)
-	///	@param[in]		int[][] mMasuStsPassL
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsPassL(int[][] mMasuStsPassL) {
-		this.mMasuStsPassL = mMasuStsPassL;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiAnz[][] getmMasuStsAnzL()
-	///	@return			ReversiAnz mMasuStsAnzL[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public ReversiAnz[][] getmMasuStsAnzL() {
-		return mMasuStsAnzL;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsAnzL(ReversiAnz[][] mMasuStsAnzL)
-	///	@param[in]		ReversiAnz[][] mMasuStsAnzL
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsAnzL(ReversiAnz[][] mMasuStsAnzL) {
-		this.mMasuStsAnzL = mMasuStsAnzL;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
 	///	@fn				ReversiPoint[] getmMasuPointL()
@@ -688,54 +596,26 @@ public class Reversi implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int[][] getmMasuStsPassR()
-	///	@return			int mMasuStsPassR[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public int[][] getmMasuStsPassR() {
-		return mMasuStsPassR;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsPassR(int[][] mMasuStsPassR)
-	///	@param[in]		int[][] mMasuStsPassR
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsPassR(int[][] mMasuStsPassR) {
-		this.mMasuStsPassR = mMasuStsPassR;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiAnz[][] getmMasuStsAnzR()
-	///	@return			ReversiAnz mMasuStsAnzR[][]
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	public ReversiAnz[][] getmMasuStsAnzR() {
-		return mMasuStsAnzR;
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuStsAnzR(ReversiAnz[][] mMasuStsAnzR)
-	///	@param[in]		ReversiAnz[][] mMasuStsAnzR
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void setmMasuStsAnzR(ReversiAnz[][] mMasuStsAnzR) {
-		this.mMasuStsAnzR = mMasuStsAnzR;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
 	///	@fn				ReversiPoint[] getmMasuPointR()
@@ -929,13 +809,6 @@ public class Reversi implements Serializable
 		this.mMasuStsOld	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsEnaB	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntB	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsPassB	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsAnzB	= new ReversiAnz [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-				this.mMasuStsAnzB[i][j] = new ReversiAnz();
-			}
-		}
 		this.mMasuPointB	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointB[i] = new ReversiPoint();
@@ -943,13 +816,6 @@ public class Reversi implements Serializable
 		this.mMasuPointCntB	= 0;
 		this.mMasuStsEnaW	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntW	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsPassW	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsAnzW	= new ReversiAnz [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-				this.mMasuStsAnzW[i][j] = new ReversiAnz();
-			}
-		}
 		this.mMasuPointW	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointW[i] = new ReversiPoint();
@@ -957,13 +823,6 @@ public class Reversi implements Serializable
 		this.mMasuPointCntW	= 0;
 		this.mMasuStsEnaL	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntL	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsPassL	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsAnzL	= new ReversiAnz [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-				this.mMasuStsAnzL[i][j] = new ReversiAnz();
-			}
-		}
 		this.mMasuPointL	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointL[i] = new ReversiPoint();
@@ -971,13 +830,6 @@ public class Reversi implements Serializable
 		this.mMasuPointCntL	= 0;
 		this.mMasuStsEnaR	= new int [this.mMasuCntMax][this.mMasuCntMax];
 		this.mMasuStsCntR	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsPassR	= new int [this.mMasuCntMax][this.mMasuCntMax];
-		this.mMasuStsAnzR	= new ReversiAnz [this.mMasuCntMax][this.mMasuCntMax];
-		for(int i=0;i<this.mMasuCntMax;i++){
-			for(int j=0;j<this.mMasuCntMax;j++){
-				this.mMasuStsAnzR[i][j] = new ReversiAnz();
-			}
-		}
 		this.mMasuPointR	= new ReversiPoint [this.mMasuCntMax * this.mMasuCntMax];
 		for(int i=0;i<(this.mMasuCntMax * this.mMasuCntMax);i++){
 			this.mMasuPointR[i] = new ReversiPoint();
@@ -1024,14 +876,6 @@ public class Reversi implements Serializable
 		for(int i=0;i<this.mMasuCnt;i++){
 			for(int j=0;j<this.mMasuCnt;j++){
 				this.mMasuSts[i][j] = ReversiConst.REVERSI_STS_NONE;
-				this.mMasuStsPassB[i][j] = 0;
-				this.mMasuStsAnzB[i][j].reset();
-				this.mMasuStsPassW[i][j] = 0;
-				this.mMasuStsAnzW[i][j].reset();
-				this.mMasuStsPassL[i][j] = 0;
-				this.mMasuStsAnzL[i][j].reset();
-				this.mMasuStsPassR[i][j] = 0;
-				this.mMasuStsAnzR[i][j].reset();
 			}
 		}
 
@@ -1496,833 +1340,30 @@ public class Reversi implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			解析を行う(黒)
-	///	@fn				private void AnalysisReversiBlack()
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	private void AnalysisReversiBlack()
-	{
-		int tmpX,tmpY,sum,sumOwn,tmpGoodPoint,tmpBadPoint;
-		double tmpD1,tmpD2;
-		for(int cnt = 0;cnt < this.mMasuPointCntB;cnt++){
-			// *** 現在ステータスを一旦コピー *** //
-			int[][] tmpMasu = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaB = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaW = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaL = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaR = new int[this.mMasuCntMax][];
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				tmpMasu[i] = new int[this.mMasuSts[i].length];
-				System.arraycopy(this.mMasuSts[i], 0, tmpMasu[i], 0, this.mMasuSts[i].length);
-
-				tmpMasuEnaB[i] = new int[this.mMasuStsEnaB[i].length];
-				System.arraycopy(this.mMasuStsEnaB[i], 0, tmpMasuEnaB[i], 0, this.mMasuStsEnaB[i].length);
-
-				tmpMasuEnaW[i] = new int[this.mMasuStsEnaW[i].length];
-				System.arraycopy(this.mMasuStsEnaW[i], 0, tmpMasuEnaW[i], 0, this.mMasuStsEnaW[i].length);
-
-				tmpMasuEnaL[i] = new int[this.mMasuStsEnaL[i].length];
-				System.arraycopy(this.mMasuStsEnaL[i], 0, tmpMasuEnaL[i], 0, this.mMasuStsEnaL[i].length);
-
-				tmpMasuEnaR[i] = new int[this.mMasuStsEnaR[i].length];
-				System.arraycopy(this.mMasuStsEnaR[i], 0, tmpMasuEnaR[i], 0, this.mMasuStsEnaR[i].length);
-			}
-			tmpY = this.mMasuPointB[cnt].getY();
-			tmpX = this.mMasuPointB[cnt].getX();
-			this.mMasuSts[tmpY][tmpX] = ReversiConst.REVERSI_STS_BLACK;			// 仮に置く
-			this.revMasuSts(ReversiConst.REVERSI_STS_BLACK,tmpY,tmpX);			// 仮にひっくり返す
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-			// *** このマスに置いた場合の解析を行う *** //
-			if (this.getColorEna(ReversiConst.REVERSI_STS_WHITE) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_BLUE) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_RED) != 0) {
-				// *** 相手がパス *** //
-				this.mMasuStsPassB[tmpY][tmpX] = 1;
-			}
-			if(this.getEdgeSideZero(tmpY,tmpX) == 0){							// 置いた場所が角
-				this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeCnt() + 1);
-				this.mMasuStsAnzB[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzB[tmpY][tmpX].getGoodPoint() + 10000 * this.mMasuStsCntB[tmpY][tmpX]);
-			}else if(this.getEdgeSideOne(tmpY,tmpX) == 0){						// 置いた場所が角の一つ手前
-				this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-				if(checkEdge(ReversiConst.REVERSI_STS_BLACK,tmpY,tmpX) != 0){	// 角を取られない
-					this.mMasuStsAnzB[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzB[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntB[tmpY][tmpX]);
-				}else{															// 角を取られる
-					this.mMasuStsAnzB[tmpY][tmpX].setBadPoint(this.mMasuStsAnzB[tmpY][tmpX].getBadPoint() + 100000);
-				}
-			}else if(this.getEdgeSideTwo(tmpY,tmpX) == 0){						// 置いた場所が角の二つ手前
-				this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-				this.mMasuStsAnzB[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzB[tmpY][tmpX].getGoodPoint() + 1000 * this.mMasuStsCntB[tmpY][tmpX]);
-			}else if(this.getEdgeSideThree(tmpY,tmpX) == 0){					// 置いた場所が角の三つ手前
-				this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-				this.mMasuStsAnzB[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzB[tmpY][tmpX].getGoodPoint() + 100 * this.mMasuStsCntB[tmpY][tmpX]);
-			}else{																// 置いた場所がその他
-				this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-				this.mMasuStsAnzB[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzB[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntB[tmpY][tmpX]);
-			}
-			sum = 0;
-			sumOwn = 0;
-			for(int i = 0;i < this.mMasuCnt;i++){
-				for(int j = 0;j < this.mMasuCnt;j++){
-					tmpBadPoint = 0;
-					tmpGoodPoint = 0;
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_WHITE,i,j) != 0){
-						sum += this.mMasuStsCntW[i][j];							// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzB[tmpY][tmpX].getMax() < this.mMasuStsCntW[i][j]) this.mMasuStsAnzB[tmpY][tmpX].setMax(this.mMasuStsCntW[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntW[i][j] < this.mMasuStsAnzB[tmpY][tmpX].getMin()) this.mMasuStsAnzB[tmpY][tmpX].setMin(this.mMasuStsCntW[i][j]);
-						this.mMasuStsAnzB[tmpY][tmpX].setPointCnt(this.mMasuStsAnzB[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){						// 置く場所が角
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){				// 置く場所が角の一つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){				// 置く場所が角の二つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){				// 置く場所が角の三つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}else{													// 置く場所がその他
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}
-						if(tmpMasuEnaW[i][j] != 0) tmpBadPoint = 0;				// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLUE,i,j) != 0){
-						sum += this.mMasuStsCntL[i][j];							// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzB[tmpY][tmpX].getMax() < this.mMasuStsCntL[i][j]) this.mMasuStsAnzB[tmpY][tmpX].setMax(this.mMasuStsCntL[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntL[i][j] < this.mMasuStsAnzB[tmpY][tmpX].getMin()) this.mMasuStsAnzB[tmpY][tmpX].setMin(this.mMasuStsCntL[i][j]);
-						this.mMasuStsAnzB[tmpY][tmpX].setPointCnt(this.mMasuStsAnzB[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){						// 置く場所が角
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){				// 置く場所が角の一つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){				// 置く場所が角の二つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){				// 置く場所が角の三つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}else{													// 置く場所がその他
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}
-						if(tmpMasuEnaL[i][j] != 0) tmpBadPoint = 0;				// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_RED,i,j) != 0){
-						sum += this.mMasuStsCntR[i][j];							// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzB[tmpY][tmpX].getMax() < this.mMasuStsCntR[i][j]) this.mMasuStsAnzB[tmpY][tmpX].setMax(this.mMasuStsCntR[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntR[i][j] < this.mMasuStsAnzB[tmpY][tmpX].getMin()) this.mMasuStsAnzB[tmpY][tmpX].setMin(this.mMasuStsCntR[i][j]);
-						this.mMasuStsAnzB[tmpY][tmpX].setPointCnt(this.mMasuStsAnzB[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){						// 置く場所が角
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){				// 置く場所が角の一つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){				// 置く場所が角の二つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){				// 置く場所が角の三つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}else{													// 置く場所がその他
-							this.mMasuStsAnzB[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzB[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}
-						if(tmpMasuEnaR[i][j] != 0) tmpBadPoint = 0;				// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLACK,i,j) != 0){
-						sumOwn += this.mMasuStsCntB[i][j];						// 自分の獲得予定枚数
-						// *** 自分の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzB[tmpY][tmpX].getOwnMax() < this.mMasuStsCntB[i][j]) this.mMasuStsAnzB[tmpY][tmpX].setOwnMax(this.mMasuStsCntB[i][j]);
-						// *** 自分の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntB[i][j] < this.mMasuStsAnzB[tmpY][tmpX].getOwnMin()) this.mMasuStsAnzB[tmpY][tmpX].setOwnMin(this.mMasuStsCntB[i][j]);
-						this.mMasuStsAnzB[tmpY][tmpX].setOwnPointCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnPointCnt() + 1);	// 自分の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){						// 置く場所が角
-							this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeCnt() + 1);
-							tmpGoodPoint = 100 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){				// 置く場所が角の一つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-							tmpGoodPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){				// 置く場所が角の二つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-							tmpGoodPoint = 3 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){				// 置く場所が角の三つ手前
-							this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-							tmpGoodPoint = 2 * this.mMasuStsCntB[i][j];
-						}else{													// 置く場所がその他
-							this.mMasuStsAnzB[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzB[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-							tmpGoodPoint = 1 * this.mMasuStsCntB[i][j];
-						}
-						if(tmpMasuEnaB[i][j] != 0) tmpGoodPoint = 0;			// ステータス変化していないなら
-					}
-					if(tmpBadPoint != 0)	this.mMasuStsAnzB[tmpY][tmpX].setBadPoint(this.mMasuStsAnzB[tmpY][tmpX].getBadPoint()	+ tmpBadPoint);
-					if(tmpGoodPoint != 0)	this.mMasuStsAnzB[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzB[tmpY][tmpX].getGoodPoint() + tmpGoodPoint);
-				}
-			}
-			// *** 相手に取られる平均コマ数 *** //
-			if (this.getPointCnt(ReversiConst.REVERSI_STS_WHITE) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_BLUE) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_RED) != 0) {
-				tmpD1 = (double)sum;
-				tmpD2 = (double)this.getPointCnt(ReversiConst.REVERSI_STS_WHITE);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_BLUE);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_RED);
-				this.mMasuStsAnzB[tmpY][tmpX].setAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 自分が取れる平均コマ数 *** //
-			if(getPointCnt(ReversiConst.REVERSI_STS_BLACK) != 0){
-				tmpD1 = (double)sumOwn;
-				tmpD2 = (double)getPointCnt(ReversiConst.REVERSI_STS_BLACK);
-				this.mMasuStsAnzB[tmpY][tmpX].setOwnAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 元に戻す *** //
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				System.arraycopy(tmpMasu[i], 0, this.mMasuSts[i], 0, this.mMasuSts[i].length);
-			}
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-		}
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			解析を行う(白)
-	///	@fn				private void AnalysisReversiWhite()
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	private void AnalysisReversiWhite()
-	{
-		int tmpX,tmpY,sum,sumOwn,tmpGoodPoint,tmpBadPoint;
-		double tmpD1,tmpD2;
-		for(int cnt = 0;cnt < this.mMasuPointCntW;cnt++){
-			// *** 現在ステータスを一旦コピー *** //
-			int[][] tmpMasu = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaB = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaW = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaL = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaR = new int[this.mMasuCntMax][];
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				tmpMasu[i] = new int[this.mMasuSts[i].length];
-				System.arraycopy(this.mMasuSts[i], 0, tmpMasu[i], 0, this.mMasuSts[i].length);
-
-				tmpMasuEnaB[i] = new int[this.mMasuStsEnaB[i].length];
-				System.arraycopy(this.mMasuStsEnaB[i], 0, tmpMasuEnaB[i], 0, this.mMasuStsEnaB[i].length);
-
-				tmpMasuEnaW[i] = new int[this.mMasuStsEnaW[i].length];
-				System.arraycopy(this.mMasuStsEnaW[i], 0, tmpMasuEnaW[i], 0, this.mMasuStsEnaW[i].length);
-
-				tmpMasuEnaL[i] = new int[this.mMasuStsEnaL[i].length];
-				System.arraycopy(this.mMasuStsEnaL[i], 0, tmpMasuEnaL[i], 0, this.mMasuStsEnaL[i].length);
-
-				tmpMasuEnaR[i] = new int[this.mMasuStsEnaR[i].length];
-				System.arraycopy(this.mMasuStsEnaR[i], 0, tmpMasuEnaR[i], 0, this.mMasuStsEnaR[i].length);
-			}
-			tmpY = this.mMasuPointW[cnt].getY();
-			tmpX = this.mMasuPointW[cnt].getX();
-			this.mMasuSts[tmpY][tmpX] = ReversiConst.REVERSI_STS_WHITE;				// 仮に置く
-			this.revMasuSts(ReversiConst.REVERSI_STS_WHITE,tmpY,tmpX);				// 仮にひっくり返す
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-			// *** このマスに置いた場合の解析を行う *** //
-			if (this.getColorEna(ReversiConst.REVERSI_STS_BLACK) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_BLUE) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_RED) != 0) {
-				// *** 相手がパス *** //
-				this.mMasuStsPassW[tmpY][tmpX] = 1;
-			}
-			if(this.getEdgeSideZero(tmpY,tmpX) == 0){								// 置いた場所が角
-				this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeCnt() + 1);
-				this.mMasuStsAnzW[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzW[tmpY][tmpX].getGoodPoint() + 10000 * this.mMasuStsCntW[tmpY][tmpX]);
-			}else if(this.getEdgeSideOne(tmpY,tmpX) == 0){							// 置いた場所が角の一つ手前
-				this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-				if(checkEdge(ReversiConst.REVERSI_STS_WHITE,tmpY,tmpX) != 0){		// 角を取られない
-					this.mMasuStsAnzW[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzW[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntW[tmpY][tmpX]);
-				}else{																// 角を取られる
-					this.mMasuStsAnzW[tmpY][tmpX].setBadPoint(this.mMasuStsAnzW[tmpY][tmpX].getBadPoint() + 100000);
-				}
-			}else if(this.getEdgeSideTwo(tmpY,tmpX) == 0){							// 置いた場所が角の二つ手前
-				this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-				this.mMasuStsAnzW[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzW[tmpY][tmpX].getGoodPoint() + 1000 * this.mMasuStsCntW[tmpY][tmpX]);
-			}else if(this.getEdgeSideThree(tmpY,tmpX) == 0){						// 置いた場所が角の三つ手前
-				this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-				this.mMasuStsAnzW[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzW[tmpY][tmpX].getGoodPoint() + 100 * this.mMasuStsCntW[tmpY][tmpX]);
-			}else{																	// 置いた場所がその他
-				this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-				this.mMasuStsAnzW[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzW[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntW[tmpY][tmpX]);
-			}
-			sum = 0;
-			sumOwn = 0;
-			for(int i = 0;i < this.mMasuCnt;i++){
-				for(int j = 0;j < this.mMasuCnt;j++){
-					tmpBadPoint = 0;
-					tmpGoodPoint = 0;
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLACK,i,j) != 0){
-						sum += this.mMasuStsCntB[i][j];								// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzW[tmpY][tmpX].getMax() < this.mMasuStsCntB[i][j]) this.mMasuStsAnzW[tmpY][tmpX].setMax(this.mMasuStsCntB[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntB[i][j] < this.mMasuStsAnzW[tmpY][tmpX].getMin()) this.mMasuStsAnzW[tmpY][tmpX].setMin(this.mMasuStsCntB[i][j]);
-						this.mMasuStsAnzW[tmpY][tmpX].setPointCnt(this.mMasuStsAnzW[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}
-						if(tmpMasuEnaB[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLUE,i,j) != 0){
-						sum += this.mMasuStsCntL[i][j];								// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzW[tmpY][tmpX].getMax() < this.mMasuStsCntL[i][j]) this.mMasuStsAnzW[tmpY][tmpX].setMax(this.mMasuStsCntL[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntL[i][j] < this.mMasuStsAnzW[tmpY][tmpX].getMin()) this.mMasuStsAnzW[tmpY][tmpX].setMin(this.mMasuStsCntL[i][j]);
-						this.mMasuStsAnzW[tmpY][tmpX].setPointCnt(this.mMasuStsAnzW[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}
-						if(tmpMasuEnaL[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_RED,i,j) != 0){
-						sum += this.mMasuStsCntR[i][j];								// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzW[tmpY][tmpX].getMax() < this.mMasuStsCntR[i][j]) this.mMasuStsAnzW[tmpY][tmpX].setMax(this.mMasuStsCntR[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntR[i][j] < this.mMasuStsAnzW[tmpY][tmpX].getMin()) this.mMasuStsAnzW[tmpY][tmpX].setMin(this.mMasuStsCntR[i][j]);
-						this.mMasuStsAnzW[tmpY][tmpX].setPointCnt(this.mMasuStsAnzW[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzW[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzW[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}
-						if(tmpMasuEnaR[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_WHITE,i,j) != 0){
-						sumOwn += this.mMasuStsCntW[i][j];							// 自分の獲得予定枚数
-						// *** 自分の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzW[tmpY][tmpX].getOwnMax() < this.mMasuStsCntW[i][j]) this.mMasuStsAnzW[tmpY][tmpX].setOwnMax(this.mMasuStsCntW[i][j]);
-						// *** 自分の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntW[i][j] < this.mMasuStsAnzW[tmpY][tmpX].getOwnMin()) this.mMasuStsAnzW[tmpY][tmpX].setOwnMin(this.mMasuStsCntW[i][j]);
-						this.mMasuStsAnzW[tmpY][tmpX].setOwnPointCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnPointCnt() + 1);	// 自分の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeCnt() + 1);
-							tmpGoodPoint = 100 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-							tmpGoodPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-							tmpGoodPoint = 3 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-							tmpGoodPoint = 2 * this.mMasuStsCntW[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzW[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzW[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-							tmpGoodPoint = 1 * this.mMasuStsCntW[i][j];
-						}
-						if(tmpMasuEnaW[i][j] != 0) tmpGoodPoint = 0;				// ステータス変化していないなら
-					}
-					if(tmpBadPoint != 0)	this.mMasuStsAnzW[tmpY][tmpX].setBadPoint(this.mMasuStsAnzW[tmpY][tmpX].getBadPoint() + tmpBadPoint);
-					if(tmpGoodPoint != 0)	this.mMasuStsAnzW[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzW[tmpY][tmpX].getGoodPoint() + tmpGoodPoint);
-				}
-			}
-			// *** 相手に取られる平均コマ数 *** //
-			if (this.getPointCnt(ReversiConst.REVERSI_STS_BLACK) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_BLUE) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_RED) != 0) {
-				tmpD1 = (double)sum;
-				tmpD2 = (double)this.getPointCnt(ReversiConst.REVERSI_STS_BLACK);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_BLUE);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_RED);
-				this.mMasuStsAnzW[tmpY][tmpX].setAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 自分が取れる平均コマ数 *** //
-			if(getPointCnt(ReversiConst.REVERSI_STS_WHITE) != 0){
-				tmpD1 = (double)sumOwn;
-				tmpD2 = (double)getPointCnt(ReversiConst.REVERSI_STS_WHITE);
-				this.mMasuStsAnzW[tmpY][tmpX].setOwnAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 元に戻す *** //
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				System.arraycopy(tmpMasu[i], 0, this.mMasuSts[i], 0, this.mMasuSts[i].length);
-			}
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-		}
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			解析を行う(青)
-	///	@fn				void AnalysisReversiBlue()
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	private void AnalysisReversiBlue()
-	{
-		int tmpX,tmpY,sum,sumOwn,tmpGoodPoint,tmpBadPoint;
-		double tmpD1,tmpD2;
-
-		for(int cnt = 0;cnt < this.mMasuPointCntL;cnt++){
-			// *** 現在ステータスを一旦コピー *** //
-			int[][] tmpMasu = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaB = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaW = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaL = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaR = new int[this.mMasuCntMax][];
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				tmpMasu[i] = new int[this.mMasuSts[i].length];
-				System.arraycopy(this.mMasuSts[i], 0, tmpMasu[i], 0, this.mMasuSts[i].length);
-
-				tmpMasuEnaB[i] = new int[this.mMasuStsEnaB[i].length];
-				System.arraycopy(this.mMasuStsEnaB[i], 0, tmpMasuEnaB[i], 0, this.mMasuStsEnaB[i].length);
-
-				tmpMasuEnaW[i] = new int[this.mMasuStsEnaW[i].length];
-				System.arraycopy(this.mMasuStsEnaW[i], 0, tmpMasuEnaW[i], 0, this.mMasuStsEnaW[i].length);
-
-				tmpMasuEnaL[i] = new int[this.mMasuStsEnaL[i].length];
-				System.arraycopy(this.mMasuStsEnaL[i], 0, tmpMasuEnaL[i], 0, this.mMasuStsEnaL[i].length);
-
-				tmpMasuEnaR[i] = new int[this.mMasuStsEnaR[i].length];
-				System.arraycopy(this.mMasuStsEnaR[i], 0, tmpMasuEnaR[i], 0, this.mMasuStsEnaR[i].length);
-			}
-
-			tmpY = this.mMasuPointL[cnt].getY();
-			tmpX = this.mMasuPointL[cnt].getX();
-			this.mMasuSts[tmpY][tmpX] = ReversiConst.REVERSI_STS_BLUE;				// 仮に置く
-			this.revMasuSts(ReversiConst.REVERSI_STS_BLUE,tmpY,tmpX);				// 仮にひっくり返す
-
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-			// *** このマスに置いた場合の解析を行う *** //
-			if(this.getColorEna(ReversiConst.REVERSI_STS_BLACK) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_WHITE) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_RED) != 0){
-				// *** 相手がパス *** //
-				this.mMasuStsPassL[tmpY][tmpX] = 1;
-			}
-			if(this.getEdgeSideZero(tmpY,tmpX) == 0){								// 置いた場所が角
-				this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeCnt() + 1);
-				this.mMasuStsAnzL[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzL[tmpY][tmpX].getGoodPoint() + 10000 * this.mMasuStsCntL[tmpY][tmpX]);
-			}else if(this.getEdgeSideOne(tmpY,tmpX) == 0){							// 置いた場所が角の一つ手前
-				this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-				if(this.checkEdge(ReversiConst.REVERSI_STS_BLUE,tmpY,tmpX) != 0){	// 角を取られない
-					this.mMasuStsAnzL[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzL[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntL[tmpY][tmpX]);
-				}else{																// 角を取られる
-					this.mMasuStsAnzL[tmpY][tmpX].setBadPoint(this.mMasuStsAnzL[tmpY][tmpX].getBadPoint() + 100000);
-				}
-			}else if(this.getEdgeSideTwo(tmpY,tmpX) == 0){							// 置いた場所が角の二つ手前
-				this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-				this.mMasuStsAnzL[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzL[tmpY][tmpX].getGoodPoint() + 1000 * this.mMasuStsCntL[tmpY][tmpX]);
-			}else if(this.getEdgeSideThree(tmpY,tmpX) == 0){						// 置いた場所が角の三つ手前
-				this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-				this.mMasuStsAnzL[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzL[tmpY][tmpX].getGoodPoint() + 100 * this.mMasuStsCntL[tmpY][tmpX]);
-			}else{																	// 置いた場所がその他
-				this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-				this.mMasuStsAnzL[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzL[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntL[tmpY][tmpX]);
-			}
-			sum = 0;
-			sumOwn = 0;
-			for(int i = 0;i < this.mMasuCnt;i++){
-				for(int j = 0;j < this.mMasuCnt;j++){
-					tmpBadPoint = 0;
-					tmpGoodPoint = 0;
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLACK,i,j) != 0){
-						sum += this.mMasuStsCntB[i][j];								// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzL[tmpY][tmpX].getMax() < this.mMasuStsCntB[i][j]) this.mMasuStsAnzL[tmpY][tmpX].setMax(this.mMasuStsCntB[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntB[i][j] < this.mMasuStsAnzL[tmpY][tmpX].getMin()) this.mMasuStsAnzL[tmpY][tmpX].setMin(this.mMasuStsCntB[i][j]);
-						this.mMasuStsAnzL[tmpY][tmpX].setPointCnt(this.mMasuStsAnzL[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}
-						if(tmpMasuEnaB[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_WHITE,i,j) != 0){
-						sum += this.mMasuStsCntW[i][j];								// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzL[tmpY][tmpX].getMax() < this.mMasuStsCntW[i][j]) this.mMasuStsAnzL[tmpY][tmpX].setMax(this.mMasuStsCntW[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntW[i][j] < this.mMasuStsAnzL[tmpY][tmpX].getMin()) this.mMasuStsAnzL[tmpY][tmpX].setMin(this.mMasuStsCntW[i][j]);
-						this.mMasuStsAnzL[tmpY][tmpX].setPointCnt(this.mMasuStsAnzL[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}
-						if(tmpMasuEnaW[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_RED,i,j) != 0){
-						sum += this.mMasuStsCntR[i][j];								// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzL[tmpY][tmpX].getMax() < this.mMasuStsCntR[i][j]) this.mMasuStsAnzL[tmpY][tmpX].setMax(this.mMasuStsCntR[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntR[i][j] < this.mMasuStsAnzL[tmpY][tmpX].getMin()) this.mMasuStsAnzL[tmpY][tmpX].setMin(this.mMasuStsCntR[i][j]);
-						this.mMasuStsAnzL[tmpY][tmpX].setPointCnt(this.mMasuStsAnzL[tmpY][tmpX].getPointCnt() + 1);			// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzL[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzL[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntR[i][j];
-						}
-						if(tmpMasuEnaR[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLUE,i,j) != 0){
-						sumOwn += this.mMasuStsCntL[i][j];							// 自分の獲得予定枚数
-						// *** 自分の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzL[tmpY][tmpX].getOwnMax() < this.mMasuStsCntL[i][j]) this.mMasuStsAnzL[tmpY][tmpX].setOwnMax(this.mMasuStsCntL[i][j]);
-						// *** 自分の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntL[i][j] < this.mMasuStsAnzL[tmpY][tmpX].getOwnMin()) this.mMasuStsAnzL[tmpY][tmpX].setOwnMin(this.mMasuStsCntL[i][j]);
-						this.mMasuStsAnzL[tmpY][tmpX].setOwnPointCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnPointCnt() + 1);	// 自分の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeCnt() + 1);
-							tmpGoodPoint = 100 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-							tmpGoodPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-							tmpGoodPoint = 3 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-							tmpGoodPoint = 2 * this.mMasuStsCntL[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzL[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzL[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-							tmpGoodPoint = 1 * this.mMasuStsCntL[i][j];
-						}
-						if(tmpMasuEnaL[i][j] != 0) tmpGoodPoint = 0;				// ステータス変化していないなら
-					}
-					if(tmpBadPoint != 0)	this.mMasuStsAnzL[tmpY][tmpX].setBadPoint(this.mMasuStsAnzL[tmpY][tmpX].getBadPoint() + tmpBadPoint);
-					if(tmpGoodPoint != 0)	this.mMasuStsAnzL[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzL[tmpY][tmpX].getGoodPoint() + tmpGoodPoint);
-				}
-			}
-			// *** 相手に取られる平均コマ数 *** //
-			if(this.getPointCnt(ReversiConst.REVERSI_STS_BLACK) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_WHITE) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_RED) != 0){
-				tmpD1 = (double)sum;
-				tmpD2 = (double)this.getPointCnt(ReversiConst.REVERSI_STS_BLACK);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_WHITE);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_RED);
-				this.mMasuStsAnzL[tmpY][tmpX].setAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 自分が取れる平均コマ数 *** //
-			if(this.getPointCnt(ReversiConst.REVERSI_STS_BLUE) != 0){
-				tmpD1 = (double)sumOwn;
-				tmpD2 = (double)this.getPointCnt(ReversiConst.REVERSI_STS_BLUE);
-				this.mMasuStsAnzL[tmpY][tmpX].setOwnAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 元に戻す *** //
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				System.arraycopy(tmpMasu[i], 0, this.mMasuSts[i], 0, this.mMasuSts[i].length);
-			}
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-		}
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			解析を行う(赤)
-	///	@fn				void AnalysisReversiRed()
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
 	////////////////////////////////////////////////////////////////////////////////
-	private void AnalysisReversiRed()
-	{
-		int tmpX,tmpY,sum,sumOwn,tmpGoodPoint,tmpBadPoint;
-		double tmpD1,tmpD2;
-
-		for(int cnt = 0;cnt < this.mMasuPointCntR;cnt++){
-			// *** 現在ステータスを一旦コピー *** //
-			int[][] tmpMasu = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaB = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaW = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaL = new int[this.mMasuCntMax][];
-			int[][] tmpMasuEnaR = new int[this.mMasuCntMax][];
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				tmpMasu[i] = new int[this.mMasuSts[i].length];
-				System.arraycopy(this.mMasuSts[i], 0, tmpMasu[i], 0, this.mMasuSts[i].length);
-
-				tmpMasuEnaB[i] = new int[this.mMasuStsEnaB[i].length];
-				System.arraycopy(this.mMasuStsEnaB[i], 0, tmpMasuEnaB[i], 0, this.mMasuStsEnaB[i].length);
-
-				tmpMasuEnaW[i] = new int[this.mMasuStsEnaW[i].length];
-				System.arraycopy(this.mMasuStsEnaW[i], 0, tmpMasuEnaW[i], 0, this.mMasuStsEnaW[i].length);
-
-				tmpMasuEnaL[i] = new int[this.mMasuStsEnaL[i].length];
-				System.arraycopy(this.mMasuStsEnaL[i], 0, tmpMasuEnaL[i], 0, this.mMasuStsEnaL[i].length);
-
-				tmpMasuEnaR[i] = new int[this.mMasuStsEnaR[i].length];
-				System.arraycopy(this.mMasuStsEnaR[i], 0, tmpMasuEnaR[i], 0, this.mMasuStsEnaR[i].length);
-			}
-
-			tmpY = mMasuPointR[cnt].getY();
-			tmpX = mMasuPointR[cnt].getX();
-			mMasuSts[tmpY][tmpX] = ReversiConst.REVERSI_STS_RED;					// 仮に置く
-			this.revMasuSts(ReversiConst.REVERSI_STS_RED,tmpY,tmpX);				// 仮にひっくり返す
-
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-			// *** このマスに置いた場合の解析を行う *** //
-			if(this.getColorEna(ReversiConst.REVERSI_STS_BLACK) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_WHITE) != 0 && this.getColorEna(ReversiConst.REVERSI_STS_BLUE) != 0){
-				// *** 相手がパス *** //
-				this.mMasuStsPassR[tmpY][tmpX] = 1;
-			}
-			if(this.getEdgeSideZero(tmpY,tmpX) == 0){								// 置いた場所が角
-				this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeCnt() + 1);
-				this.mMasuStsAnzR[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzR[tmpY][tmpX].getGoodPoint() + 10000 * this.mMasuStsCntR[tmpY][tmpX]);
-			}else if(this.getEdgeSideOne(tmpY,tmpX) == 0){							// 置いた場所が角の一つ手前
-				this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-				if(this.checkEdge(ReversiConst.REVERSI_STS_RED,tmpY,tmpX) != 0){	// 角を取られない
-					this.mMasuStsAnzR[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzR[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntR[tmpY][tmpX]);
-				}else{																// 角を取られる
-					this.mMasuStsAnzR[tmpY][tmpX].setBadPoint(this.mMasuStsAnzR[tmpY][tmpX].getBadPoint() + 100000);
-				}
-			}else if(this.getEdgeSideTwo(tmpY,tmpX) == 0){							// 置いた場所が角の二つ手前
-				this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-				this.mMasuStsAnzR[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzR[tmpY][tmpX].getGoodPoint() + 1000 * this.mMasuStsCntR[tmpY][tmpX]);
-			}else if(this.getEdgeSideThree(tmpY,tmpX) == 0){						// 置いた場所が角の三つ手前
-				this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-				this.mMasuStsAnzR[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzR[tmpY][tmpX].getGoodPoint() + 100 * this.mMasuStsCntR[tmpY][tmpX]);
-			}else{																	// 置いた場所がその他
-				this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-				this.mMasuStsAnzR[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzR[tmpY][tmpX].getGoodPoint() + 10 * this.mMasuStsCntR[tmpY][tmpX]);
-			}
-			sum = 0;
-			sumOwn = 0;
-			for(int i = 0;i < this.mMasuCnt;i++){
-				for(int j = 0;j < this.mMasuCnt;j++){
-					tmpBadPoint = 0;
-					tmpGoodPoint = 0;
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLACK,i,j) != 0){
-						sum += mMasuStsCntB[i][j];									// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzR[tmpY][tmpX].getMax() < this.mMasuStsCntB[i][j]) this.mMasuStsAnzR[tmpY][tmpX].setMax(this.mMasuStsCntB[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntB[i][j] < this.mMasuStsAnzR[tmpY][tmpX].getMin()) this.mMasuStsAnzR[tmpY][tmpX].setMin(this.mMasuStsCntB[i][j]);
-						this.mMasuStsAnzR[tmpY][tmpX].setPointCnt(this.mMasuStsAnzR[tmpY][tmpX].getPointCnt() + 1);					// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntB[i][j];
-						}
-						if(tmpMasuEnaR[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_WHITE,i,j) != 0){
-						sum += mMasuStsCntW[i][j];									// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzR[tmpY][tmpX].getMax() < this.mMasuStsCntW[i][j]) this.mMasuStsAnzR[tmpY][tmpX].setMax(this.mMasuStsCntW[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntW[i][j] < this.mMasuStsAnzR[tmpY][tmpX].getMin()) this.mMasuStsAnzR[tmpY][tmpX].setMin(this.mMasuStsCntW[i][j]);
-						this.mMasuStsAnzR[tmpY][tmpX].setPointCnt(this.mMasuStsAnzR[tmpY][tmpX].getPointCnt() + 1);					// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntW[i][j];
-						}
-						if(tmpMasuEnaW[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_BLUE,i,j) != 0){
-						sum += this.mMasuStsCntL[i][j];								// 相手の獲得予定枚数
-						// *** 相手の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzR[tmpY][tmpX].getMax() < this.mMasuStsCntL[i][j]) this.mMasuStsAnzR[tmpY][tmpX].setMax(this.mMasuStsCntL[i][j]);
-						// *** 相手の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntL[i][j] < this.mMasuStsAnzR[tmpY][tmpX].getMin()) this.mMasuStsAnzR[tmpY][tmpX].setMin(this.mMasuStsCntL[i][j]);
-						this.mMasuStsAnzR[tmpY][tmpX].setPointCnt(this.mMasuStsAnzR[tmpY][tmpX].getPointCnt() + 1);					// 相手の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeCnt() + 1);
-							tmpBadPoint = 100000 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideOneCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideOneCnt() + 1);
-							tmpBadPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideTwoCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideTwoCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideThreeCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideThreeCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzR[tmpY][tmpX].setEdgeSideOtherCnt(this.mMasuStsAnzR[tmpY][tmpX].getEdgeSideOtherCnt() + 1);
-							tmpBadPoint = 1 * this.mMasuStsCntL[i][j];
-						}
-						if(tmpMasuEnaL[i][j] != 0) tmpBadPoint = 0;					// ステータス変化していないなら
-					}
-					if(this.getMasuStsEna(ReversiConst.REVERSI_STS_RED, i,j) != 0){
-						sumOwn += this.mMasuStsCntR[i][j];							// 自分の獲得予定枚数
-						// *** 自分の獲得予定の最大数保持 *** //
-						if(this.mMasuStsAnzR[tmpY][tmpX].getOwnMax() < this.mMasuStsCntR[i][j]) this.mMasuStsAnzR[tmpY][tmpX].setOwnMax(this.mMasuStsCntR[i][j]);
-						// *** 自分の獲得予定の最小数保持 *** //
-						if(this.mMasuStsCntR[i][j] < this.mMasuStsAnzR[tmpY][tmpX].getOwnMin()) this.mMasuStsAnzR[tmpY][tmpX].setOwnMin(this.mMasuStsCntR[i][j]);
-						this.mMasuStsAnzR[tmpY][tmpX].setOwnPointCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnPointCnt() + 1);				// 自分の置ける場所の数
-						if(this.getEdgeSideZero(i,j) == 0){							// 置く場所が角
-							this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeCnt() + 1);
-							tmpGoodPoint = 100 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideOne(i,j) == 0){					// 置く場所が角の一つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideOneCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideOneCnt() + 1);
-							tmpGoodPoint = 0;
-						}else if(this.getEdgeSideTwo(i,j) == 0){					// 置く場所が角の二つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideTwoCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideTwoCnt() + 1);
-							tmpGoodPoint = 3 * this.mMasuStsCntR[i][j];
-						}else if(this.getEdgeSideThree(i,j) == 0){					// 置く場所が角の三つ手前
-							this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideThreeCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideThreeCnt() + 1);
-							tmpGoodPoint = 2 * this.mMasuStsCntR[i][j];
-						}else{														// 置く場所がその他
-							this.mMasuStsAnzR[tmpY][tmpX].setOwnEdgeSideOtherCnt(this.mMasuStsAnzR[tmpY][tmpX].getOwnEdgeSideOtherCnt() + 1);
-							tmpGoodPoint = 1 * this.mMasuStsCntR[i][j];
-						}
-						if(tmpMasuEnaR[i][j] != 0) tmpGoodPoint = 0;				// ステータス変化していないなら
-					}
-					if(tmpBadPoint != 0)	this.mMasuStsAnzR[tmpY][tmpX].setBadPoint(this.mMasuStsAnzR[tmpY][tmpX].getBadPoint() + tmpBadPoint);
-					if(tmpGoodPoint != 0)	this.mMasuStsAnzR[tmpY][tmpX].setGoodPoint(this.mMasuStsAnzR[tmpY][tmpX].getGoodPoint() + tmpGoodPoint);
-				}
-			}
-			// *** 相手に取られる平均コマ数 *** //
-			if(this.getPointCnt(ReversiConst.REVERSI_STS_BLACK) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_WHITE) != 0 || this.getPointCnt(ReversiConst.REVERSI_STS_BLUE) != 0){
-				tmpD1 = (double)sum;
-				tmpD2 = (double)this.getPointCnt(ReversiConst.REVERSI_STS_BLACK);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_WHITE);
-				tmpD2 += (double)this.getPointCnt(ReversiConst.REVERSI_STS_BLUE);
-				this.mMasuStsAnzR[tmpY][tmpX].setAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 自分が取れる平均コマ数 *** //
-			if(getPointCnt(ReversiConst.REVERSI_STS_RED) != 0){
-				tmpD1 = (double)sumOwn;
-				tmpD2 = (double)this.getPointCnt(ReversiConst.REVERSI_STS_RED);
-				this.mMasuStsAnzR[tmpY][tmpX].setOwnAvg(tmpD1 / tmpD2);
-			}
-
-			// *** 元に戻す *** //
-			for (int i = 0; i < this.mMasuCntMax; i++){
-				System.arraycopy(tmpMasu[i], 0, this.mMasuSts[i], 0, this.mMasuSts[i].length);
-			}
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-			this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-		}
-	}
-
-	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			解析を行う
-	///	@fn				public void AnalysisReversi(int bPassEna,int wPassEna,int lPassEna,int rPassEna)
 	///	@param[in]		int bPassEna		1=黒パス有効
 	///	@param[in]		int wPassEna		1=白パス有効
 	///	@param[in]		int lPassEna		1=青パス有効
@@ -2331,51 +1372,6 @@ public class Reversi implements Serializable
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public void AnalysisReversi(int bPassEna,int wPassEna,int lPassEna,int rPassEna)
-	{
-		// *** 相手をパスさせることができるマス検索 *** //
-		for(int i = 0;i < this.mMasuCnt;i++){						// 初期化
-			for(int j = 0;j < this.mMasuCnt;j++){
-				this.mMasuStsPassB[i][j] = 0;
-				this.mMasuStsAnzB[i][j].reset();
-				this.mMasuStsPassW[i][j] = 0;
-				this.mMasuStsAnzW[i][j].reset();
-				this.mMasuStsPassL[i][j] = 0;
-				this.mMasuStsAnzL[i][j].reset();
-				this.mMasuStsPassR[i][j] = 0;
-				this.mMasuStsAnzR[i][j].reset();
-			}
-		}
-		AnalysisReversiBlack();										// 黒解析
-		AnalysisReversiWhite();										// 白解析
-		AnalysisReversiBlue();										// 青解析
-		AnalysisReversiRed();										// 赤解析
-
-		this.makeMasuSts(ReversiConst.REVERSI_STS_BLACK);
-		this.makeMasuSts(ReversiConst.REVERSI_STS_WHITE);
-		this.makeMasuSts(ReversiConst.REVERSI_STS_BLUE);
-		this.makeMasuSts(ReversiConst.REVERSI_STS_RED);
-
-		// *** パスマスを取得 *** //
-		for(int i = 0;i < this.mMasuCnt;i++){
-			for(int j = 0;j < this.mMasuCnt;j++){
-				if(this.mMasuStsPassB[i][j] != 0){
-					if(bPassEna != 0) this.mMasuStsEnaB[i][j] = 3;
-				}
-				if(this.mMasuStsPassW[i][j] != 0){
-					if(wPassEna != 0) this.mMasuStsEnaW[i][j] = 3;
-				}
-				if(this.mMasuStsPassL[i][j] != 0){
-					if(wPassEna != 0) this.mMasuStsEnaL[i][j] = 3;
-				}
-				if(this.mMasuStsPassR[i][j] != 0){
-					if(wPassEna != 0) this.mMasuStsEnaR[i][j] = 3;
-				}
-			}
-		}
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			マスステータスを取得
 	///	@fn				public int getMasuSts(int y,int x)
@@ -2389,7 +1385,7 @@ public class Reversi implements Serializable
 	public int getMasuSts(int y,int x)
 	{
 		int ret = -1;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0) ret = this.mMasuSts[y][x];
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0) ret = this.mMasuSts[y][x];
 		return ret;
 	}
 
@@ -2406,7 +1402,7 @@ public class Reversi implements Serializable
 	public int getMasuStsOld(int y, int x)
 	{
 		int ret = -1;
-		if (this.checkPara(y, 0, this.mMasuCnt) == 0 && this.checkPara(x, 0, this.mMasuCnt) == 0) ret = this.mMasuStsOld[y][x];
+		if (this.checkPara(y, 0, this.mMasuCnt - 1) == 0 && this.checkPara(x, 0, this.mMasuCnt - 1) == 0) ret = this.mMasuStsOld[y][x];
 		return ret;
 	}
 
@@ -2424,7 +1420,7 @@ public class Reversi implements Serializable
 	public int getMasuStsEna(int color,int y,int x)
 	{
 		int ret = 0;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsEnaB[y][x];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsEnaW[y][x];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsEnaL[y][x];
@@ -2447,7 +1443,7 @@ public class Reversi implements Serializable
 	public int getMasuStsCnt(int color,int y,int x)
 	{
 		int ret = -1;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
+		if(this.checkPara(y,0,this.mMasuCnt - 1) == 0 && this.checkPara(x,0,this.mMasuCnt - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsCntB[y][x];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsCntW[y][x];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsCntL[y][x];
@@ -2591,7 +1587,7 @@ public class Reversi implements Serializable
 	public ReversiPoint getPoint(int color,int num)
 	{
 		ReversiPoint ret = null;
-		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt)) == 0){
+		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt) - 1) == 0){
 			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuPointB[num];
 			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuPointW[num];
 			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuPointL[num];
@@ -2640,7 +1636,6 @@ public class Reversi implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			パス判定
-	///	@fn				public int getPassEna(int color,int y,int x)
 	///	@param[in]		int color		コマ色
 	///	@param[in]		int y			マスのY座標
 	///	@param[in]		int x			マスのX座標
@@ -2651,19 +1646,6 @@ public class Reversi implements Serializable
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public int getPassEna(int color,int y,int x)
-	{
-		int ret = 0;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
-			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsPassB[y][x];
-			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsPassW[y][x];
-			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsPassL[y][x];
-			else												ret = this.mMasuStsPassR[y][x];
-		}
-		return ret;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			履歴取得
 	///	@fn				public ReversiHistory getHistory(int num)
@@ -2676,7 +1658,7 @@ public class Reversi implements Serializable
 	public ReversiHistory getHistory(int num)
 	{
 		ReversiHistory ret = null;
-		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt)) == 0){
+		if(this.checkPara(num,0,(this.mMasuCnt * this.mMasuCnt) - 1) == 0){
 			ret = this.mMasuHist[num];
 		}
 		return ret;
@@ -2699,7 +1681,6 @@ public class Reversi implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ポイント座標解析取得
-	///	@fn				public ReversiAnz getPointAnz(int color,int y,int x)
 	///	@param[in]		int color		コマ色
 	///	@param[in]		int y			マスのY座標
 	///	@param[in]		int x			マスのX座標
@@ -2707,19 +1688,6 @@ public class Reversi implements Serializable
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public ReversiAnz getPointAnz(int color,int y,int x)
-	{
-		ReversiAnz ret = null;
-		if(this.checkPara(y,0,this.mMasuCnt) == 0 && this.checkPara(x,0,this.mMasuCnt) == 0){
-			if(color == ReversiConst.REVERSI_STS_BLACK)			ret = this.mMasuStsAnzB[y][x];
-			else if(color == ReversiConst.REVERSI_STS_WHITE)	ret = this.mMasuStsAnzW[y][x];
-			else if(color == ReversiConst.REVERSI_STS_BLUE)		ret = this.mMasuStsAnzL[y][x];
-			else												ret = this.mMasuStsAnzR[y][x];
-		}
-		return ret;
-	}
-
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			角の隣に置いても角を取られないマス検索
 	///	@fn				public int checkEdge(int y,int x)
@@ -2760,7 +1728,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == 0 && x == (this.mMasuCnt-2)){
-			for(loop = x,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = x,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(y,loop) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(y,loop) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(y,loop) != color) && (this.getMasuSts(y,loop) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2784,7 +1752,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == 0){
-			for(loop = y,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = y,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(loop,x) == color) flg1=1;
 				if(flg1 == 1 && this.getMasuSts(loop,x) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,x) != color) && (this.getMasuSts(loop,x) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2800,7 +1768,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == 1){
-			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop > 0;loop--,loop2++){
+			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop >= 0;loop--,loop2++){
 				if(this.getMasuSts(loop,loop2) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(loop,loop2) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,loop2) != color) && (this.getMasuSts(loop,loop2) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2808,7 +1776,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == (this.mMasuCnt-1)){
-			for(loop = y,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = y,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(loop,x) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(loop,x) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,x) != color) && (this.getMasuSts(loop,x) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2816,7 +1784,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-1) && x == (this.mMasuCnt-2)){
-			for(loop = x,flg1 = 0,flg2 = 0;loop > 0;loop--){
+			for(loop = x,flg1 = 0,flg2 = 0;loop >= 0;loop--){
 				if(this.getMasuSts(y,loop) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(y,loop) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(y,loop) != color) && (this.getMasuSts(y,loop) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
@@ -2824,7 +1792,7 @@ public class Reversi implements Serializable
 			if((flg1 == 1) && (flg2 == 0)) style = 1;
 		}
 		if(y == (this.mMasuCnt-2) && x == (this.mMasuCnt-2)){
-			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop > 0;loop--,loop2--){
+			for(loop = y,loop2 = x,flg1 = 0,flg2 = 0;loop >= 0;loop--,loop2--){
 				if(this.getMasuSts(loop,loop2) == color) flg1 = 1;
 				if(flg1 == 1 && this.getMasuSts(loop,loop2) == ReversiConst.REVERSI_STS_NONE) break;
 				if((flg1 == 1) && (this.getMasuSts(loop,loop2) != color) && (this.getMasuSts(loop,loop2) != ReversiConst.REVERSI_STS_NONE)) flg2 = 1;
