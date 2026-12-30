@@ -31,7 +31,6 @@ public class ReversiHistory implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiPoint getPoint()
 	///	@return			ReversiPoint point
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -43,9 +42,7 @@ public class ReversiHistory implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setPoint(ReversiPoint point)
-	///	@param[in]		ReversiPoint point
-	///	@return			ありません
+	///	@param[in]		point	リバーシポイント
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -56,7 +53,6 @@ public class ReversiHistory implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getColor()
 	///	@return			int color
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -68,9 +64,7 @@ public class ReversiHistory implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setColor(int color)
-	///	@param[in]		int color
-	///	@return			ありません
+	///	@param[in]		color	カラー
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -81,8 +75,6 @@ public class ReversiHistory implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			コンストラクタ
-	///	@fn				public ReversiHistory()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2014.07.23
 	///
@@ -94,8 +86,6 @@ public class ReversiHistory implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			リセット
-	///	@fn				public void reset()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2014.07.23
 	///

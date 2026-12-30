@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 public class NoCacheFilter implements Filter {
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief フィルターを初期化する
-	/// @param[in] config フィルター設定
+	/// @param[in] config	フィルター設定
 	@Override
 	public void init(FilterConfig config) throws ServletException {
 	}
@@ -31,9 +31,9 @@ public class NoCacheFilter implements Filter {
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief レスポンスにキャッシュ制御ヘッダーを設定する
-	/// @param[in] request サーブレットリクエスト
-	/// @param[in] response サーブレットレスポンス
-	/// @param[in] chain 次のフィルター処理
+	/// @param[in] request	サーブレットリクエスト
+	/// @param[in] response	サーブレットレスポンス
+	/// @param[in] chain	次のフィルター処理
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws IOException, ServletException {

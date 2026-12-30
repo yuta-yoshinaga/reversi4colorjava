@@ -31,7 +31,6 @@ public class ResJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				String getAuth()
 	///	@return			String auth
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -43,9 +42,7 @@ public class ResJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setAuth(String auth)
-	///	@param[in]		String auth
-	///	@return			ありません
+	///	@param[in]		auth	リターン値
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -56,7 +53,6 @@ public class ResJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				CallbacksJson getCallbacks()
 	///	@return			CallbacksJson callbacks
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -68,9 +64,7 @@ public class ResJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setCallbacks(CallbacksJson callbacks)
-	///	@param[in]		String callbacks
-	///	@return			ありません
+	///	@param[in]		callbacks	コールバックス
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -81,8 +75,6 @@ public class ResJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			コンストラクタ
-	///	@fn				public ResJson()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///

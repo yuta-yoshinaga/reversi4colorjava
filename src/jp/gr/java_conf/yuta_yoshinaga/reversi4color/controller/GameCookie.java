@@ -31,7 +31,7 @@ public final class GameCookie {
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief 対局を文字列にする
-	/// @param[in] play 進行中の対局
+	/// @param[in] play	進行中の対局
 	/// @return 版、設定、待ったの有無、着手をピリオドでつないだ文字列
 	public static String encode(ReversiPlay play) {
 		ReversiSetting s = play.getmSetting();
@@ -48,7 +48,7 @@ public final class GameCookie {
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief 文字列から対局を復元する。ブラウザの値は信用せず、続けられない値なら IllegalArgumentException
-	/// @param[in] value cookie の値
+	/// @param[in] value	cookie の値
 	/// @return 復元した対局
 	public static ReversiPlay decode(String value) {
 		if (value.length() > MAX_LENGTH) throw new IllegalArgumentException("too long");
@@ -80,7 +80,7 @@ public final class GameCookie {
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief リクエストの cookie から対局を復元する
-	/// @param[in] request HTTPリクエスト
+	/// @param[in] request	HTTPリクエスト
 	/// @return 対局。cookie がないか、続けられない値なら null
 	public static ReversiPlay read(HttpServletRequest request) {
 		Cookie[] cookies = request.getCookies();
@@ -98,9 +98,9 @@ public final class GameCookie {
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief 対局を応答の cookie に入れる。終わった対局なら cookie を消す
-	/// @param[in] request HTTPリクエスト
+	/// @param[in] request	HTTPリクエスト
 	/// @param[in,out] response HTTPレスポンス
-	/// @param[in] play 対局
+	/// @param[in] play	対局
 	public static void write(HttpServletRequest request, HttpServletResponse response, ReversiPlay play) {
 		Cookie cookie = new Cookie(NAME, play.ended() ? "" : encode(play));
 		cookie.setPath(PATH);

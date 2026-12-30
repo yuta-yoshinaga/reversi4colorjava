@@ -31,7 +31,6 @@ public class CallbacksJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ArrayList<FuncsJson> getFuncs()
 	///	@return			ArrayList<FuncsJson> funcs
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -43,9 +42,7 @@ public class CallbacksJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setFuncs(ArrayList<FuncsJson> funcs)
-	///	@param[in]		ArrayList<FuncsJson> funcs
-	///	@return			ありません
+	///	@param[in]		funcs	ファンクションズ
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -56,8 +53,6 @@ public class CallbacksJson implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			コンストラクタ
-	///	@fn				public CallbacksJson()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///

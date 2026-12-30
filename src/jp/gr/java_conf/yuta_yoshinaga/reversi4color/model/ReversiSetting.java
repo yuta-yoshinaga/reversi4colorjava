@@ -47,7 +47,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmMode()
 	///	@return			int mMode
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -59,9 +58,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMode(int mMode)
-	///	@param[in]		int mMode
-	///	@return			ありません
+	///	@param[in]		mMode	現在のモード
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -72,7 +69,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmType()
 	///	@return			int mType
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -84,9 +80,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmType(int mType)
-	///	@param[in]		int mType
-	///	@return			ありません
+	///	@param[in]		mType	現在のタイプ
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -97,7 +91,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmPlayer()
 	///	@return			int mPlayer
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -109,9 +102,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayer(int mPlayer)
-	///	@param[in]		int mPlayer
-	///	@return			ありません
+	///	@param[in]		mPlayer	プレイヤーの色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -122,7 +113,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmAssist()
 	///	@return			int mAssist
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -134,9 +124,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmAssist(int mAssist)
-	///	@param[in]		int mAssist
-	///	@return			ありません
+	///	@param[in]		mAssist	アシスト
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -147,7 +135,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmGameSpd()
 	///	@return			int mGameSpd
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -159,9 +146,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmGameSpd(int mGameSpd)
-	///	@param[in]		int mGameSpd
-	///	@return			ありません
+	///	@param[in]		mGameSpd	ゲームスピード
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -172,7 +157,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmEndAnim()
 	///	@return			int mEndAnim
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -184,9 +168,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmEndAnim(int mEndAnim)
-	///	@param[in]		int mEndAnim
-	///	@return			ありません
+	///	@param[in]		mEndAnim	ゲーム終了アニメーション
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -197,7 +179,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmMasuCntMenu()
 	///	@return			int mMasuCntMenu
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -209,9 +190,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuCntMenu(int mMasuCntMenu)
-	///	@param[in]		int mMasuCntMenu
-	///	@return			ありません
+	///	@param[in]		mMasuCntMenu	マスの数
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -222,7 +201,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmMasuCnt()
 	///	@return			int mMasuCnt
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -234,9 +212,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmMasuCnt(int mMasuCnt)
-	///	@param[in]		int mMasuCnt
-	///	@return			ありません
+	///	@param[in]		mMasuCnt	マスの数
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -247,7 +223,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmPlayCpuInterVal()
 	///	@return			int mPlayCpuInterVal
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -259,9 +234,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayCpuInterVal(int mPlayCpuInterVal)
-	///	@param[in]		int mPlayCpuInterVal
-	///	@return			ありません
+	///	@param[in]		mPlayCpuInterVal	CPU対戦時のインターバル(msec)
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -272,7 +245,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmPlayDrawInterVal()
 	///	@return			int mPlayDrawInterVal
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -284,9 +256,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayDrawInterVal(int mPlayDrawInterVal)
-	///	@param[in]		int mPlayDrawInterVal
-	///	@return			ありません
+	///	@param[in]		mPlayDrawInterVal	描画のインターバル(msec)
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -297,7 +267,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmEndDrawInterVal()
 	///	@return			int mEndDrawInterVal
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -309,9 +278,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmEndDrawInterVal(int mEndDrawInterVal)
-	///	@param[in]		int mEndDrawInterVal
-	///	@return			ありません
+	///	@param[in]		mEndDrawInterVal	終了アニメーション描画のインターバル(msec)
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -322,7 +289,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmEndInterVal()
 	///	@return			int mEndInterVal
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -334,9 +300,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmEndInterVal(int mEndInterVal)
-	///	@param[in]		int mEndInterVal
-	///	@return			ありません
+	///	@param[in]		mEndInterVal	終了アニメーションのインターバル(msec)
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -347,7 +311,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				String getmPlayerColor1()
 	///	@return			String mPlayerColor1
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -359,9 +322,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayerColor1(String mPlayerColor1)
-	///	@param[in]		String mPlayerColor1
-	///	@return			ありません
+	///	@param[in]		mPlayerColor1	プレイヤー1の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -372,7 +333,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				String getmPlayerColor2()
 	///	@return			String mPlayerColor2
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -384,9 +344,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayerColor2(String mPlayerColor2)
-	///	@param[in]		String mPlayerColor2
-	///	@return			ありません
+	///	@param[in]		mPlayerColor2	プレイヤー2の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -397,7 +355,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				String getmPlayerColor3()
 	///	@return			String mPlayerColor3
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -409,9 +366,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayerColor3(String mPlayerColor3)
-	///	@param[in]		String mPlayerColor3
-	///	@return			ありません
+	///	@param[in]		mPlayerColor3	プレイヤー3の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -422,7 +377,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				String getmPlayerColor4()
 	///	@return			String mPlayerColor4
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -434,9 +388,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayerColor4(String mPlayerColor4)
-	///	@param[in]		String mPlayerColor4
-	///	@return			ありません
+	///	@param[in]		mPlayerColor4	プレイヤー4の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -447,7 +399,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				String getmBackGroundColor()
 	///	@return			String mBackGroundColor
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -459,9 +410,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmBackGroundColor(String mBackGroundColor)
-	///	@param[in]		String mBackGroundColor
-	///	@return			ありません
+	///	@param[in]		mBackGroundColor	背景の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -472,7 +421,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				String getmBorderColor()
 	///	@return			String mBorderColor
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -484,9 +432,7 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmBorderColor(String mBorderColor)
-	///	@param[in]		String mBorderColor
-	///	@return			ありません
+	///	@param[in]		mBorderColor	枠線の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -496,8 +442,7 @@ public class ReversiSetting implements Serializable
 	}
 
 	////////////////////////////////////////////////////////////////////////////////
-	///	@brief			コンストラクタ
-	///	@fn				ReversiSetting()
+	///	@brief			設定値が有効な範囲か確認
 	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2017.10.20
@@ -520,12 +465,13 @@ public class ReversiSetting implements Serializable
 	}
 
 	/// @brief 色文字列の有効性を確認
-	/// @param[in] color 色文字列
+	/// @param[in] color	色文字列
 	/// @return 有効な場合は true
 	private static boolean isValidColor(String color) {
 		return color != null && color.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 64;
 	}
 
+	/// @brief 設定を初期化
 	public ReversiSetting()
 	{
 		this.reset();
@@ -533,8 +479,6 @@ public class ReversiSetting implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			リセット
-	///	@fn				void reset()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2017.10.20
 	///

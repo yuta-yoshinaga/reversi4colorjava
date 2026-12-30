@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletResponse;
 public class CrossSiteFilter implements Filter {
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief フィルターを初期化する
-	/// @param[in] config フィルター設定
+	/// @param[in] config	フィルター設定
 	@Override
 	public void init(FilterConfig config) throws ServletException {
 	}
@@ -34,9 +34,9 @@ public class CrossSiteFilter implements Filter {
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief 同一サイトのリクエストだけを通す
-	/// @param[in] request サーブレットリクエスト
-	/// @param[in] response サーブレットレスポンス
-	/// @param[in] chain 次のフィルター処理
+	/// @param[in] request	サーブレットリクエスト
+	/// @param[in] response	サーブレットレスポンス
+	/// @param[in] chain	次のフィルター処理
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws IOException, ServletException {
@@ -66,8 +66,8 @@ public class CrossSiteFilter implements Filter {
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief Origin のホストと Host ヘッダーを比較する
-	/// @param[in] origin Origin ヘッダー
-	/// @param[in] host Host ヘッダー
+	/// @param[in] origin	Origin ヘッダー
+	/// @param[in] host	Host ヘッダー
 	/// @return ホストが一致する場合は true
 	private boolean sameHost(String origin, String host) {
 		if (host == null || origin.equalsIgnoreCase("null")) return false;

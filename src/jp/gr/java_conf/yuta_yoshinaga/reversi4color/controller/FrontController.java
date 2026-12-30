@@ -75,6 +75,11 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 		response.getWriter().append(json);
 	}
 
+	/// @brief 要求を処理し、応答の JSON を作る
+	/// @param[in] request	HTTPリクエスト
+	/// @param[in] response	HTTPレスポンス
+	/// @param[in] session	対局を持つセッション
+	/// @return 応答の JSON
 	private String answer(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
 		ResJson resJson = new ResJson();
 		resJson.setAuth("");
@@ -147,10 +152,10 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief 対局をセッションと Cookie に保存
-	/// @param[in] session HTTP セッション
-	/// @param[in] request HTTP リクエスト
-	/// @param[in] response HTTP レスポンス
-	/// @param[in] play 対局
+	/// @param[in] session	HTTP セッション
+	/// @param[in] request	HTTP リクエスト
+	/// @param[in] response	HTTP レスポンス
+	/// @param[in] play	対局
 	private static void saveGame(HttpSession session, HttpServletRequest request, HttpServletResponse response, ReversiPlay play) {
 		session.setAttribute("rvPlay", play);
 		GameCookie.write(request, response, play);
@@ -172,7 +177,7 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			メッセージダイアログ
 	///	@param[in]		title	タイトル
-	///	@param[in]		msg		メッセージ
+	///	@param[in]		msg	メッセージ
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -190,10 +195,10 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			1マス描画
-	///	@param[in]		y		Y座標
-	///	@param[in]		x		X座標
-	///	@param[in]		sts		ステータス
-	///	@param[in]		bk		背景
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
+	///	@param[in]		sts	ステータス
+	///	@param[in]		bk	背景
 	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
