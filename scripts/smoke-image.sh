@@ -15,6 +15,11 @@ cleanup() {
 }
 trap cleanup EXIT
 fail() { echo "smoke-image: $1" >&2; exit 1; }
+# Usage: check_secure_headers <file with reply headers> <name of the reply>
+check_secure_headers() {
+  tr -d '\r' < "$1" | grep -qix 'x-content-type-options: nosniff' || fail "$2 has X-Content-Type-Options: nosniff"
+  tr -d '\r' < "$1" | grep -qix 'referrer-policy: same-origin' || fail "$2 has Referrer-Policy: same-origin"
+}
 
 id=$(docker run -d --tmpfs /tmp:mode=1777 --memory=512m --cpus=0.5 -p 127.0.0.1::8080 "$image")
 base="http://$(docker port "$id" 8080/tcp | head -n 1)"
@@ -31,6 +36,11 @@ markup=$(curl -fsS --max-time 10 "$base/js/markup.js")
 [[ $markup == *reversi_field* ]] || fail 'js/markup.js contains reversi_field'
 [[ $(curl -sSI --max-time 10 "$base/" | tr -d '\r' | grep -i '^cache-control:' | tail -n 1) == 'Cache-Control: no-cache' ]] || fail 'root has Cache-Control: no-cache'
 grep -qi '^cache-control: no-cache' "$script_headers" || fail 'js/func.js has Cache-Control: no-cache'
+check_secure_headers "$script_headers" 'js/func.js'
+root_headers=$(mktemp)
+curl -sSI --max-time 10 "$base/" > "$root_headers"
+check_secure_headers "$root_headers" 'root'
+rm -f "$root_headers"
 last_modified=$(tr -d '\r' < "$script_headers" | awk 'BEGIN{IGNORECASE=1} /^Last-Modified:/ {sub(/^[^:]*: /, ""); print; exit}')
 [[ -n $last_modified && $last_modified != *'1980'* ]] || fail 'js/func.js Last-Modified is not 1980'
 rm -f "$script_headers"
@@ -48,6 +58,7 @@ start=$(curl -fsS --max-time 10 -D "$cookie_headers" -c "$cookie" -b "$cookie" -
 [[ $start == *'プレイヤー4 = 4'* ]] || fail 'a new game has four players'
 set_cookie=$(tr -d '\r' < "$cookie_headers" | grep -i '^Set-Cookie: JSESSIONID=' | head -n 1)
 [[ $set_cookie == *HttpOnly* && $set_cookie == *SameSite=Lax* && $set_cookie != *Secure* ]] || fail 'plain session cookie has HttpOnly and SameSite=Lax without Secure'
+check_secure_headers "$cookie_headers" 'FrontController'
 rm -f "$cookie_headers"
 forwarded_cookie=$(mktemp)
 forwarded_headers=$(mktemp)
