@@ -222,7 +222,7 @@ class ReversiPlayTest extends ReversiPlay
 
 	@Test
 	void testReversiPlayCpu() {
-		this.reversiPlayCpu(ReversiConst.REVERSI_STS_BLACK,0);
+		this.reversiPlayCpu(ReversiConst.REVERSI_STS_BLACK,0,0);
 		boolean flag = true;
 		assertTrue(flag);
 	}

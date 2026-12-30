@@ -365,6 +365,8 @@ class ReversiSettingTest extends ReversiSetting
 		setting.setmType(ReversiConst.DEF_TYPE_HARD);
 		assertTrue(setting.checkValues());
 		setting.setmType(ReversiConst.DEF_TYPE_HARD + 1);
+		assertTrue(setting.checkValues());
+		setting.setmType(ReversiConst.DEF_TYPE_FAIR + 1);
 		assertFalse(setting.checkValues());
 		setting.setmType(ReversiConst.DEF_TYPE_HARD);
 

@@ -203,7 +203,7 @@ class ReversiEventsTest {
 		for (long seed = 1; seed <= 4; seed++) {
 			wholeGame(FOUR, ReversiConst.DEF_TYPE_NOR, 1, assist, endAnim, 6, seed);
 			for (int player = 1; player <= 4; player++) {
-				wholeGame(CPU, (int) seed % 3, player, assist, endAnim, seed == 4 ? 12 : 8, seed);
+				wholeGame(CPU, (int) seed % 4, player, assist, endAnim, seed == 4 ? 12 : 8, seed);
 			}
 		}
 	}

@@ -142,7 +142,7 @@ class ReversiPlayGameTest {
 	/** Player 1 always moves first, so the CPU opens the game for every other player. */
 	@Test
 	void everyPlayerAgainstEveryCpu() {
-		for (int type : new int[] { ReversiConst.DEF_TYPE_EASY, ReversiConst.DEF_TYPE_NOR, ReversiConst.DEF_TYPE_HARD }) {
+		for (int type : new int[] { ReversiConst.DEF_TYPE_EASY, ReversiConst.DEF_TYPE_NOR, ReversiConst.DEF_TYPE_FAIR, ReversiConst.DEF_TYPE_HARD }) {
 			for (int player = 1; player <= 4; player++) {
 				for (long seed = 1; seed <= 3; seed++) wholeGame(CPU, type, player, 8, seed);
 			}

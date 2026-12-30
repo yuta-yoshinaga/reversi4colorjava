@@ -31,7 +31,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - The colors are black, white, blue, and red (`REVERSI_STS_*` in `ReversiConst.java`).
 - The game is stored only in the server HTTP session, as a `ReversiPlay` value under the key `rvPlay`. Browser settings are kept in Web Storage and sent with `setSetting`.
 - `FrontController` implements `ReversiPlayInterface`. `ReversiPlay` calls it through `ReversiPlayDelegate` to collect callback data.
-- CPU moves use `java.util.Random`. `ReversiPlay.setR` can replace the random source for a test.
+- EASY and NOR CPU moves use rules; FAIR and HARD CPU moves use ReversiSearch playouts. `ReversiPlay.setR` can replace the random source for a test.
 - The page is in `WebContent/`. `index.html` loads `func.min.js` and `ReversiSetting.min.js`, so a change to `func.js` or `ReversiSetting.js` has no effect until its `.min.js` file is updated too.
 - Render runs the root `Dockerfile` in two services: `develop` deploys to `reversi4colorjava-dev`, and `master` deploys to `reversi4colorjava`. The game lives in server memory, so deployments and free-plan sleeps end active games. When changing `Dockerfile`, run `docker build -t reversi4colorjava .` and `scripts/smoke-image.sh reversi4colorjava`.
 - Both Render services have the same Build Filters: `Dockerfile`, `.dockerignore`, `pom.xml`, `src/**`, and `WebContent/**`. A push that changes none of these does not deploy, and Render reports no error. `render services update` removes Build Filters not named in the command, so always pass `--health-check-path /` and every `--build-filter-path`, and compare the settings before and after. When the image starts to use another file, add its path to both services and to this list.

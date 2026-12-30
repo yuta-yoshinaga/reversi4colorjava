@@ -335,7 +335,6 @@ public class ReversiPlay implements Serializable
 			this.mPlayLock = 0;
 			return;
 		}
-		if (this.mSetting.getmType() == ReversiConst.DEF_TYPE_HARD) this.mReversi.AnalysisReversi(0, 0, 0, 0);
 		if (this.mSetting.getmAssist() == ReversiConst.DEF_ASSIST_ON) {
 			// *** メッセージ送信 *** //
 			this.execMessage(ReversiConst.LC_MSG_ERASE_INFO_ALL, null);
@@ -372,7 +371,9 @@ public class ReversiPlay implements Serializable
 	////////////////////////////////////////////////////////////////////////////////
 	public void reversiPlaySub(int cpuEna, int tmpCol)
 	{
-		while (cpuEna == 1 && this.reversiPlayCpu(tmpCol, cpuEna) == 1) {
+		int move = 0;
+		while (cpuEna == 1 && this.reversiPlayCpu(tmpCol, cpuEna, move) == 1) {
+			move++;
 			tmpCol = this.nextPlayable(tmpCol);
 			if (tmpCol == ReversiConst.REVERSI_STS_NONE) this.reversiPlayEnd();
 			if (tmpCol == ReversiConst.REVERSI_STS_NONE || tmpCol == this.mCurColor) cpuEna = 0;
@@ -527,281 +528,96 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			リバーシプレイコンピューター
-	///	@fn				int reversiPlayCpu(int color, int cpuEna)
+	///	@fn				int reversiPlayCpu(int color, int cpuEna, int move)
 	///	@param[in]		int color		CPU色
 	///	@param[in]		int cpuEna		CPU有効フラグ
-	///	@return			ありません
+	///	@param[in]		int move		1 回の応答の中で CPU が打った手の数
+	///	@return			1 : コマを置いた 0 : 置いていない
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
-	////////////////////////////////////////////////////////////////////////////////
-	public int reversiPlayCpu(int color, int cpuEna)
+	public int reversiPlayCpu(int color, int cpuEna, int move)
 	{
 		int update = 0;
 		int setY;
 		int setX;
-		int [] othColor = new int [3];
-
-		for (; ;) {
-			if (cpuEna == 1) {
-				cpuEna = 0;
-				// *** CPU対戦 *** //
-				int pCnt = this.mReversi.getPointCnt(color);
-				ReversiPoint pInfo = this.mReversi.getPoint(color, r.nextInt(pCnt));
-				if (pInfo != null) {
+		if (cpuEna == 1) {
+			int pCnt = this.mReversi.getPointCnt(color);
+			if (pCnt > 0) {
+				int type = this.mSetting.getmType();
+				if (type == ReversiConst.DEF_TYPE_HARD || type == ReversiConst.DEF_TYPE_FAIR) {
+					int size = this.mSetting.getmMasuCnt();
+					int[] stones = new int[size * size];
+					int[] moves = new int[pCnt];
+					for (int y = 0; y < size; y++) {
+						for (int x = 0; x < size; x++) stones[y * size + x] = this.mReversi.getMasuSts(y, x);
+					}
+					for (int i = 0; i < pCnt; i++) {
+						ReversiPoint point = this.mReversi.getPoint(color, i);
+						moves[i] = point.getY() * size + point.getX();
+					}
+					int best = new ReversiSearch(stones, size).best(moves, color, r, ReversiSearch.budget(type, move));
+					setY = best / size;
+					setX = best % size;
+				} else {
+					ReversiPoint pInfo = this.mReversi.getPoint(color, r.nextInt(pCnt));
+					if (pInfo == null) return 0;
 					setY = pInfo.getY();
 					setX = pInfo.getX();
-					if (this.mSetting.getmType() != ReversiConst.DEF_TYPE_EASY) {	// 強いコンピューター
-						int cpuflg0, cpuflg1, cpuflg2, cpuflg3, mem, mem2, mem3, mem4, rcnt1, rcnt2, kadocnt, loop, pcnt, passCnt, othBet, ownBet, endZone;
-						cpuflg0 = 0;
-						cpuflg1 = 0;
-						cpuflg2 = 0;
-						cpuflg3 = 0;
-						mem = -1;
-						mem2 = -1;
-						mem3 = -1;
-						mem4 = -1;
-						rcnt1 = 0;
-						rcnt2 = 0;
-						kadocnt = 0;
-						loop = this.mSetting.getmMasuCnt() * this.mSetting.getmMasuCnt();
-						pcnt = 0;
-						passCnt = 0;
-						if(color == ReversiConst.REVERSI_STS_BLACK){
-							othColor[0] = ReversiConst.REVERSI_STS_WHITE;
-							othColor[1] = ReversiConst.REVERSI_STS_BLUE;
-							othColor[2] = ReversiConst.REVERSI_STS_RED;
-						}else if(color == ReversiConst.REVERSI_STS_WHITE){
-							othColor[0] = ReversiConst.REVERSI_STS_BLACK;
-							othColor[1] = ReversiConst.REVERSI_STS_BLUE;
-							othColor[2] = ReversiConst.REVERSI_STS_RED;
-						}else if(color == ReversiConst.REVERSI_STS_BLUE){
-							othColor[0] = ReversiConst.REVERSI_STS_BLACK;
-							othColor[1] = ReversiConst.REVERSI_STS_WHITE;
-							othColor[2] = ReversiConst.REVERSI_STS_RED;
-						}else{
-							othColor[0] = ReversiConst.REVERSI_STS_BLACK;
-							othColor[1] = ReversiConst.REVERSI_STS_WHITE;
-							othColor[2] = ReversiConst.REVERSI_STS_BLUE;
+					if (type == ReversiConst.DEF_TYPE_NOR) {
+						int cpuflg0 = 0, cpuflg1 = 0, cpuflg2 = 0, cpuflg3 = 0;
+						int mem = -1, rcnt1 = 0, rcnt2 = 0, kadocnt = 0;
+						int size = this.mSetting.getmMasuCnt();
+						int loop = size * size;
+						int pcnt = 0;
+						int othBet = 0;
+						for (int other = ReversiConst.REVERSI_STS_BLACK; other <= ReversiConst.REVERSI_STS_RED; other++) {
+							if (other != color) othBet += this.mReversi.getBetCnt(other);
 						}
-						othBet = 0;
-						for(int i=0;i<3;i++){
-							othBet += this.mReversi.getBetCnt(othColor[i]);			// 対戦相手のコマ数
-						}
-						ownBet = this.mReversi.getBetCnt(color);					// 自分のコマ数
-						endZone = 0;
-						if ((loop - (othBet + ownBet)) <= 16) endZone = 1;			// ゲーム終盤フラグON
 						for (int i = 0; i < loop; i++) {
-							this.mCpu[i].setX(0);
-							this.mCpu[i].setY (0);
-							this.mEdge[i].setX(0);
-							this.mEdge[i].setY(0);
+							this.mCpu[i].setX(0); this.mCpu[i].setY(0);
+							this.mEdge[i].setX(0); this.mEdge[i].setY(0);
 						}
-
-						for (int i = 0; i < this.mSetting.getmMasuCnt(); i++) {
-							for (int j = 0; j < this.mSetting.getmMasuCnt(); j++) {
-								if (this.mReversi.getMasuStsEna(color, i, j) != 0) {
-									// *** 角の一つ手前なら別のとこに格納 *** //
-									if (this.mReversi.getEdgeSideOne(i, j) == 0) {
-										this.mEdge[kadocnt].setX(j);
-										this.mEdge[kadocnt].setY(i);
-										kadocnt++;
-									} else {
-										this.mCpu[rcnt1].setX(j);
-										this.mCpu[rcnt1].setY(i);
-										rcnt1++;
-									}
-									if (this.mSetting.getmType() == ReversiConst.DEF_TYPE_NOR) {
-										// *** 角に置けるなら優先的にとらせるため場所を記憶させる *** //
-										if (this.mReversi.getEdgeSideZero(i, j) == 0) {
-											cpuflg1 = 1;
-											rcnt2 = (rcnt1 - 1);
-										}
-										// *** 角の二つ手前も優先的にとらせるため場所を記憶させる *** //
-										if (cpuflg1 == 0) {
-											if (this.mReversi.getEdgeSideTwo(i, j) == 0) {
-												cpuflg2 = 1;
-												rcnt2 = (rcnt1 - 1);
-											}
-										}
-										// *** 角の三つ手前も優先的にとらせるため場所を記憶させる *** //
-										if (cpuflg1 == 0 && cpuflg2 == 0) {
-											if (this.mReversi.getEdgeSideThree(i, j) == 0) {
-												cpuflg0 = 1;
-												rcnt2 = (rcnt1 - 1);
-											}
-										}
-									}
-									// *** パーフェクトゲームなら *** //
-									if (this.mReversi.getMasuStsCnt(color, i, j) == othBet) {
-										setY = i;
-										setX = j;
-										pcnt = 1;
-									}
-									// *** 相手をパスさせるなら *** //
-									if (pcnt == 0) {
-										if (this.mReversi.getPassEna(color, i, j) != 0) {
-											setY = i;
-											setX = j;
-											passCnt = 1;
-										}
-									}
+						for (int y = 0; y < size; y++) {
+							for (int x = 0; x < size; x++) {
+								if (this.mReversi.getMasuStsEna(color, y, x) == 0) continue;
+								if (this.mReversi.getEdgeSideOne(y, x) == 0) {
+									this.mEdge[kadocnt].setX(x); this.mEdge[kadocnt++].setY(y);
+								} else {
+									this.mCpu[rcnt1].setX(x); this.mCpu[rcnt1++].setY(y);
 								}
+								if (this.mReversi.getEdgeSideZero(y, x) == 0) { cpuflg1 = 1; rcnt2 = rcnt1 - 1; }
+								if (cpuflg1 == 0 && this.mReversi.getEdgeSideTwo(y, x) == 0) { cpuflg2 = 1; rcnt2 = rcnt1 - 1; }
+								if (cpuflg1 == 0 && cpuflg2 == 0 && this.mReversi.getEdgeSideThree(y, x) == 0) { cpuflg0 = 1; rcnt2 = rcnt1 - 1; }
+								if (this.mReversi.getMasuStsCnt(color, y, x) == othBet) { setY = y; setX = x; pcnt = 1; }
 							}
 						}
-
-						if (pcnt == 0 && passCnt == 0) {
-							int badPoint = -1;
-							int goodPoint = -1;
-							int pointCnt = -1;
-							int ownPointCnt = -1;
-							ReversiAnz tmpAnz;
+						if (pcnt == 0) {
 							if (rcnt1 != 0) {
-								for (int i = 0; i < rcnt1; i++) {
-									if (this.mSetting.getmType() == ReversiConst.DEF_TYPE_HARD) {
-										tmpAnz = this.mReversi.getPointAnz(color, this.mCpu[i].getY(), this.mCpu[i].getX());
-										if (tmpAnz != null) {
-											if (badPoint == -1) {
-												badPoint = tmpAnz.getBadPoint();
-												goodPoint = tmpAnz.getGoodPoint();
-												pointCnt = tmpAnz.getPointCnt();
-												ownPointCnt = tmpAnz.getOwnPointCnt();
-												mem2 = i;
-												mem3 = i;
-												mem4 = i;
-											} else {
-												if (tmpAnz.getBadPoint() < badPoint) {
-													badPoint = tmpAnz.getBadPoint();
-													mem2 = i;
-												}
-												if (goodPoint < tmpAnz.getGoodPoint()) {
-													goodPoint = tmpAnz.getGoodPoint();
-													mem3 = i;
-												}
-												if (tmpAnz.getPointCnt() < pointCnt) {
-													pointCnt = tmpAnz.getPointCnt();
-													ownPointCnt = tmpAnz.getOwnPointCnt();
-													mem4 = i;
-												} else if (tmpAnz.getPointCnt() == pointCnt) {
-													if (ownPointCnt < tmpAnz.getOwnPointCnt()) {
-														ownPointCnt = tmpAnz.getOwnPointCnt();
-														mem4 = i;
-													}
-												}
-											}
-										}
-									}
-									if (this.mReversi.getMasuStsEna(color, this.mCpu[i].getY(), this.mCpu[i].getX()) == 2) {
-										mem = i;
-									}
-								}
-								if (mem2 != -1) {
-									if (endZone != 0) {								// 終盤なら枚数重視
-										if (mem3 != -1) {
-											mem2 = mem3;
-										}
-									} else {
-										if (mem4 != -1) {
-											mem2 = mem4;
-										}
-									}
-									mem = mem2;
-								}
+								for (int i = 0; i < rcnt1; i++) if (this.mReversi.getMasuStsEna(color, this.mCpu[i].getY(), this.mCpu[i].getX()) == 2) mem = i;
 								if (mem == -1) mem = r.nextInt(rcnt1);
 							} else if (kadocnt != 0) {
-								for (int i = 0; i < kadocnt; i++) {
-									if (this.mSetting.getmType() == ReversiConst.DEF_TYPE_HARD) {
-										tmpAnz = this.mReversi.getPointAnz(color, this.mEdge[i].getY(), this.mEdge[i].getX());
-										if (tmpAnz != null) {
-											if (badPoint == -1) {
-												badPoint = tmpAnz.getBadPoint();
-												goodPoint = tmpAnz.getGoodPoint();
-												pointCnt = tmpAnz.getPointCnt();
-												ownPointCnt = tmpAnz.getOwnPointCnt();
-												mem2 = i;
-												mem3 = i;
-												mem4 = i;
-											} else {
-												if (tmpAnz.getBadPoint() < badPoint) {
-													badPoint = tmpAnz.getBadPoint();
-													mem2 = i;
-												}
-												if (goodPoint < tmpAnz.getGoodPoint()) {
-													goodPoint = tmpAnz.getGoodPoint();
-													mem3 = i;
-												}
-												if (tmpAnz.getPointCnt() < pointCnt) {
-													pointCnt = tmpAnz.getPointCnt();
-													ownPointCnt = tmpAnz.getOwnPointCnt();
-													mem4 = i;
-												} else if (tmpAnz.getPointCnt() == pointCnt) {
-													if (ownPointCnt < tmpAnz.getOwnPointCnt()) {
-														ownPointCnt = tmpAnz.getOwnPointCnt();
-														mem4 = i;
-													}
-												}
-											}
-										}
-									}
-									if (this.mReversi.getMasuStsEna(color, this.mEdge[i].getY(), this.mEdge[i].getX()) == 2) {
-										mem = i;
-									}
-								}
-								if (mem2 != -1) {
-									if (endZone != 0) {								// 終盤なら枚数重視
-										if (mem3 != -1) {
-											mem2 = mem3;
-										}
-									} else {
-										if (mem4 != -1) {
-											mem2 = mem4;
-										}
-									}
-									mem = mem2;
-								}
+								for (int i = 0; i < kadocnt; i++) if (this.mReversi.getMasuStsEna(color, this.mEdge[i].getY(), this.mEdge[i].getX()) == 2) mem = i;
 								if (mem == -1) mem = r.nextInt(kadocnt);
-								// *** 置いても平気な角があればそこに置く*** //
-								for (int i = 0; i < kadocnt; i++) {
-									if (this.mReversi.checkEdge(color, this.mEdge[i].getY(), this.mEdge[i].getX()) != 0) {
-										if ((cpuflg0 == 0) && (cpuflg1 == 0) && (cpuflg2 == 0)) {
-											cpuflg3 = 1;
-											rcnt2 = i;
-										}
-									}
-								}
+								for (int i = 0; i < kadocnt; i++) if (this.mReversi.checkEdge(color, this.mEdge[i].getY(), this.mEdge[i].getX()) != 0 && cpuflg0 == 0 && cpuflg1 == 0 && cpuflg2 == 0) { cpuflg3 = 1; rcnt2 = i; }
 							}
-							if ((cpuflg1 == 0) && (cpuflg2 == 0) && (cpuflg0 == 0) && (cpuflg3 == 0)) {
-								rcnt2 = mem;
-							}
-							if (rcnt1 != 0) {
-								setY = this.mCpu[rcnt2].getY();
-								setX = this.mCpu[rcnt2].getX();
-							} else if (kadocnt != 0) {
-								setY = this.mEdge[rcnt2].getY();
-								setX = this.mEdge[rcnt2].getX();
-							}
+							if (cpuflg1 == 0 && cpuflg2 == 0 && cpuflg0 == 0 && cpuflg3 == 0) rcnt2 = mem;
+							if (rcnt1 != 0) { setY = this.mCpu[rcnt2].getY(); setX = this.mCpu[rcnt2].getX(); }
+							else if (kadocnt != 0) { setY = this.mEdge[rcnt2].getY(); setX = this.mEdge[rcnt2].getX(); }
 						}
 					}
-
-					if (this.mReversi.setMasuSts(color, setY, setX) == 0) {
-						if (this.mSetting.getmType() == ReversiConst.DEF_TYPE_HARD) this.mReversi.AnalysisReversi(0, 0, 0, 0);
-						this.sendDrawMsg(setY, setX);								// 描画
-						this.sendLastMove();
-						update = 1;
-					}
 				}
-			} else {
-				break;
+				if (this.mReversi.setMasuSts(color, setY, setX) == 0) {
+					this.sendDrawMsg(setY, setX);
+					this.sendLastMove();
+					update = 1;
+				}
 			}
 		}
 		if (update == 1) {
 			this.drawUpdate(ReversiConst.DEF_ASSIST_OFF);
-			if (this.mSetting.getmAssist() == ReversiConst.DEF_ASSIST_ON) {
-				// *** メッセージ送信 *** //
-				this.execMessage(ReversiConst.LC_MSG_DRAW_INFO_ALL, null);
-			}
+			if (this.mSetting.getmAssist() == ReversiConst.DEF_ASSIST_ON) this.execMessage(ReversiConst.LC_MSG_DRAW_INFO_ALL, null);
 		}
-
 		return update;
 	}
 
@@ -891,7 +707,6 @@ public class ReversiPlay implements Serializable
 				color = next < color ? ReversiConst.REVERSI_STS_NONE : next;
 			}
 		} while (color != this.mCurColor);
-		if (this.mSetting.getmType() == ReversiConst.DEF_TYPE_HARD) this.mReversi.AnalysisReversi(0, 0, 0, 0);
 		this.mPlayLock = 1;
 		this.mGameEndSts = 0;
 		this.mUndone = false;

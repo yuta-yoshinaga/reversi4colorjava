@@ -22,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import jp.gr.java_conf.yuta_yoshinaga.reversi4color.model.Reversi;
-import jp.gr.java_conf.yuta_yoshinaga.reversi4color.model.ReversiAnz;
 import jp.gr.java_conf.yuta_yoshinaga.reversi4color.model.ReversiConst;
 import jp.gr.java_conf.yuta_yoshinaga.reversi4color.model.ReversiHistory;
 import jp.gr.java_conf.yuta_yoshinaga.reversi4color.model.ReversiPoint;
@@ -41,10 +40,8 @@ class ReversiTest extends Reversi
 		assertEquals(-1, getMasuStsOld(getmMasuCnt(), 0));
 		assertEquals(0, getMasuStsEna(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
 		assertEquals(-1, getMasuStsCnt(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
-		assertEquals(0, getPassEna(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
 		assertNull(getPoint(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt() * getmMasuCnt()));
 		assertNull(getHistory(getmMasuCnt() * getmMasuCnt()));
-		assertNull(getPointAnz(ReversiConst.REVERSI_STS_BLACK, getmMasuCnt(), 0));
 	}
 
 	@Test
@@ -93,40 +90,6 @@ class ReversiTest extends Reversi
 	void testSetmMasuStsCntB() {
 		this.setmMasuStsCntB(new int [8][8]);
 		int[][] tgt = this.getmMasuStsCntB();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testGetmMasuStsPassB() {
-		int[][] tgt = this.getmMasuStsPassB();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsPassB() {
-		this.setmMasuStsPassB(new int [8][8]);
-		int[][] tgt = this.getmMasuStsPassB();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testGetmMasuStsAnzB() {
-		ReversiAnz[][] tgt = this.getmMasuStsAnzB();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsAnzB() {
-		this.setmMasuStsAnzB(new ReversiAnz [8][8]);
-		ReversiAnz[][] tgt = this.getmMasuStsAnzB();
 		boolean flag = false;
 		if(tgt != null)	flag = true;
 		assertTrue(flag);
@@ -218,40 +181,6 @@ class ReversiTest extends Reversi
 	}
 
 	@Test
-	void testGetmMasuStsPassW() {
-		int[][] tgt = this.getmMasuStsPassW();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsPassW() {
-		this.setmMasuStsPassW(new int [8][8]);
-		int[][] tgt = this.getmMasuStsPassW();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testGetmMasuStsAnzW() {
-		ReversiAnz[][] tgt = this.getmMasuStsAnzW();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsAnzW() {
-		this.setmMasuStsAnzW(new ReversiAnz [8][8]);
-		ReversiAnz[][] tgt = this.getmMasuStsAnzW();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
 	void testGetmMasuPointW() {
 		ReversiPoint[] tgt = this.getmMasuPointW();
 		boolean flag = false;
@@ -337,40 +266,6 @@ class ReversiTest extends Reversi
 	}
 
 	@Test
-	void testGetmMasuStsPassL() {
-		int[][] tgt = this.getmMasuStsPassL();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsPassL() {
-		this.setmMasuStsPassL(new int [8][8]);
-		int[][] tgt = this.getmMasuStsPassL();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testGetmMasuStsAnzL() {
-		ReversiAnz[][] tgt = this.getmMasuStsAnzL();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsAnzL() {
-		this.setmMasuStsAnzL(new ReversiAnz [8][8]);
-		ReversiAnz[][] tgt = this.getmMasuStsAnzL();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
 	void testGetmMasuPointL() {
 		ReversiPoint[] tgt = this.getmMasuPointL();
 		boolean flag = false;
@@ -450,40 +345,6 @@ class ReversiTest extends Reversi
 	void testSetmMasuStsCntR() {
 		this.setmMasuStsCntR(new int [8][8]);
 		int[][] tgt = this.getmMasuStsCntR();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testGetmMasuStsPassR() {
-		int[][] tgt = this.getmMasuStsPassR();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsPassR() {
-		this.setmMasuStsPassR(new int [8][8]);
-		int[][] tgt = this.getmMasuStsPassR();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testGetmMasuStsAnzR() {
-		ReversiAnz[][] tgt = this.getmMasuStsAnzR();
-		boolean flag = false;
-		if(tgt != null)	flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testSetmMasuStsAnzR() {
-		this.setmMasuStsAnzR(new ReversiAnz [8][8]);
-		ReversiAnz[][] tgt = this.getmMasuStsAnzR();
 		boolean flag = false;
 		if(tgt != null)	flag = true;
 		assertTrue(flag);
@@ -632,13 +493,6 @@ class ReversiTest extends Reversi
 	}
 
 	@Test
-	void testAnalysisReversi() {
-		this.AnalysisReversi(1,1,1,1);
-		boolean flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
 	void testGetMasuSts() {
 		this.getMasuSts(0,0);
 		boolean flag = true;
@@ -716,13 +570,6 @@ class ReversiTest extends Reversi
 	}
 
 	@Test
-	void testGetPassEna() {
-		this.getPassEna(ReversiConst.REVERSI_STS_BLACK,0,0);
-		boolean flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
 	void testGetHistory() {
 		this.getHistory(0);
 		boolean flag = true;
@@ -732,13 +579,6 @@ class ReversiTest extends Reversi
 	@Test
 	void testGetHistoryCnt() {
 		this.getHistoryCnt();
-		boolean flag = true;
-		assertTrue(flag);
-	}
-
-	@Test
-	void testGetPointAnz() {
-		this.getPointAnz(ReversiConst.REVERSI_STS_BLACK,0,0);
 		boolean flag = true;
 		assertTrue(flag);
 	}
