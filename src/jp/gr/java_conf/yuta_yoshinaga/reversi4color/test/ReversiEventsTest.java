@@ -58,6 +58,7 @@ class ReversiEventsTest {
 		String result = "";
 		String dialog = "";
 		int results = 0;
+		int events = 0;
 
 		Page(int mode, int type, int player, int assist, int endAnim, int size, long seed) {
 			this.size = size;
@@ -80,6 +81,7 @@ class ReversiEventsTest {
 			play.setmCallbacks(new CallbacksJson());
 			command.run();
 			List<FuncsJson> events = play.getmCallbacks().getFuncs();
+			this.events = events.size();
 			String before = "";
 			for (FuncsJson event : events) {
 				switch (event.getFunc()) {
@@ -268,5 +270,41 @@ class ReversiEventsTest {
 		assertEquals(moves, page.moves);
 		page.assertShowsTheGame("no hints");
 		assertEquals(1000, page.play.getmSetting().getmPlayCpuInterVal());
+	}
+
+	/** The marks are sent once in a reply, not after every move of the CPU. */
+	@Test
+	void marksAreSentOnceInAReply() {
+		int size = 8;
+		int compared = 0;
+		for (int player = 1; player <= 4; player++) {
+			Page with = new Page(CPU, ReversiConst.DEF_TYPE_NOR, player, ReversiConst.DEF_ASSIST_ON, ReversiConst.DEF_END_ANIM_OFF, size, player);
+			Page without = new Page(CPU, ReversiConst.DEF_TYPE_NOR, player, ReversiConst.DEF_ASSIST_OFF, ReversiConst.DEF_END_ANIM_OFF, size, player);
+			Random random = new Random(player);
+			Random same = new Random(player);
+			while (!with.play.ended()) {
+				with.playAny(random);
+				without.playAny(same);
+				assertEquals(without.moves, with.moves);
+				int more = with.events - without.events;
+				// Every square is cleared once and marked once.
+				assertTrue(more <= 2 * size * size, "player " + player + ": " + more + " more events");
+				compared++;
+			}
+		}
+		assertTrue(compared > 20);
+	}
+
+	@Test
+	void nothingHappensAfterTheEnd() {
+		Page page = new Page(CPU, ReversiConst.DEF_TYPE_EASY, 1, ReversiConst.DEF_ASSIST_ON, ReversiConst.DEF_END_ANIM_OFF, 6, 1);
+		Random random = new Random(1);
+		while (!page.play.ended()) page.playAny(random);
+		String moves = page.moves;
+		page.dialog = "";
+		page.send(() -> page.play.play(0, 0));
+		assertEquals("", page.dialog);
+		assertEquals(1, page.results);
+		assertEquals(moves, page.moves);
 	}
 }

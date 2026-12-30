@@ -38,8 +38,8 @@ class ReversiSearchTest {
 				"222222",
 				"12.111");
 		for (int seed = 1; seed <= 20; seed++) {
-			assertEquals(0, new ReversiSearch(stones, 6).best(new int[] { 0, 32 }, 1, new Random(seed), 1000), "seed " + seed);
-			assertEquals(0, new ReversiSearch(stones, 6).best(new int[] { 32, 0 }, 1, new Random(seed), 1000), "seed " + seed);
+			assertEquals(0, new ReversiSearch(stones, 6).best(new int[] { 0, 32 }, 1, new Random(seed), 10_000), "seed " + seed);
+			assertEquals(0, new ReversiSearch(stones, 6).best(new int[] { 32, 0 }, 1, new Random(seed), 10_000), "seed " + seed);
 		}
 	}
 
@@ -96,5 +96,37 @@ class ReversiSearchTest {
 		assertTrue(normal > 0.25, all);
 		assertTrue(fair > 0.25, all);
 		assertTrue(hard > 0.25, all);
+	}
+
+	/** After 0 the two colors have 18 stones each. After 32, color 2 takes 0 and wins 24 to 12. */
+	@Test
+	void prefersASharedFirstPlaceToALoss() {
+		int[] stones = board(
+				".22221",
+				"112222",
+				"122222",
+				"122221",
+				"212111",
+				"12.111");
+		for (int seed = 1; seed <= 20; seed++) {
+			assertEquals(0, new ReversiSearch(stones, 6).best(new int[] { 32, 0 }, 1, new Random(seed), 10_000), "seed " + seed);
+		}
+	}
+
+	/** One round of playouts for all moves is slow on a large board, and one reply can hold hundreds of moves. */
+	@Test
+	void aBudgetTooSmallForASearchTakesAnyMoveAtOnce() {
+		int[] stones = new int[400];
+		Random random = new Random(5) {
+			private int calls = 0;
+
+			@Override
+			public int nextInt(int bound) {
+				assertEquals(1, ++calls);
+				assertEquals(3, bound);
+				return 2;
+			}
+		};
+		assertEquals(9, new ReversiSearch(stones, 20).best(new int[] { 7, 8, 9 }, 1, random, 4_999));
 	}
 }

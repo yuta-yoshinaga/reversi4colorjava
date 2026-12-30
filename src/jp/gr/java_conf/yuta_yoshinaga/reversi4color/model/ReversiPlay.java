@@ -378,6 +378,9 @@ public class ReversiPlay implements Serializable
 			if (tmpCol == ReversiConst.REVERSI_STS_NONE) this.reversiPlayEnd();
 			if (tmpCol == ReversiConst.REVERSI_STS_NONE || tmpCol == this.mCurColor) cpuEna = 0;
 		}
+		if (move > 0 && !this.ended() && this.mSetting.getmAssist() == ReversiConst.DEF_ASSIST_ON) {
+			this.execMessage(ReversiConst.LC_MSG_DRAW_INFO_ALL, null);
+		}
 	}
 
 	////////////////////////////////////////////////////////////////////////////////
@@ -616,7 +619,6 @@ public class ReversiPlay implements Serializable
 		}
 		if (update == 1) {
 			this.drawUpdate(ReversiConst.DEF_ASSIST_OFF);
-			if (this.mSetting.getmAssist() == ReversiConst.DEF_ASSIST_ON) this.execMessage(ReversiConst.LC_MSG_DRAW_INFO_ALL, null);
 		}
 		return update;
 	}

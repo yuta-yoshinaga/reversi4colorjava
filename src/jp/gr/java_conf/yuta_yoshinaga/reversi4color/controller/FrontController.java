@@ -63,10 +63,22 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 	////////////////////////////////////////////////////////////////////////////////
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		HttpSession session = request.getSession(true);
+		String json;
+		// 同じブラウザの二つの要求（たとえば二度押し）が同じ対局を同時に変えないようにする。
+		synchronized (session) {
+			json = answer(request, response, session);
+		}
+		response.setContentType("application/json");
+		response.setCharacterEncoding("utf-8");
+		System.out.println(json);
+		response.getWriter().append(json);
+	}
+
+	private String answer(HttpServletRequest request, HttpServletResponse response, HttpSession session) {
 		ResJson resJson = new ResJson();
 		resJson.setAuth("");
 		resJson.setCallbacks(new CallbacksJson());
-		HttpSession session = request.getSession(true);
 		String func = request.getParameter("func");
 		ReversiPlay rvPlay = (ReversiPlay) session.getAttribute("rvPlay");
 		if (rvPlay == null) {
@@ -130,12 +142,7 @@ public class FrontController extends HttpServlet implements ReversiPlayInterface
 				resJson.setCallbacks(rvPlay.getmCallbacks());
 			}
 		}
-		response.setContentType("application/json");
-		response.setCharacterEncoding("utf-8");
-
-		String json = JSON.encode(resJson);
-		System.out.println(json);
-		response.getWriter().append(json);
+		return JSON.encode(resJson);
 	}
 
 	////////////////////////////////////////////////////////////////////////////////

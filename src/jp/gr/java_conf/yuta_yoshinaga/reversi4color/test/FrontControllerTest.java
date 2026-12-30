@@ -34,7 +34,11 @@ class FrontControllerTest {
 			+ "\"mBackGroundColor\":\"#00ff00\",\"mBorderColor\":\"#000000\"}";
 
 	private final Map<String, Object> session = new HashMap<String, Object>();
-	private boolean newSession = true;
+	private final HttpSession httpSession = fake(HttpSession.class, (proxy, method, args) -> {
+		if (method.getName().equals("getAttribute")) return session.get(args[0]);
+		if (method.getName().equals("setAttribute")) session.put((String) args[0], args[1]);
+		return null;
+	});
 	/** What the browser has stored: the value of the game cookie, or null. */
 	private String savedGame;
 	private boolean https;
@@ -110,14 +114,6 @@ class FrontControllerTest {
 	private Reply post(String... parameters) throws Exception {
 		Map<String, String> fields = new HashMap<String, String>();
 		for (int i = 0; i < parameters.length; i += 2) fields.put(parameters[i], parameters[i + 1]);
-		boolean isNew = newSession;
-		newSession = false;
-		HttpSession httpSession = fake(HttpSession.class, (proxy, method, args) -> {
-			if (method.getName().equals("isNew")) return isNew;
-			if (method.getName().equals("getAttribute")) return session.get(args[0]);
-			if (method.getName().equals("setAttribute")) session.put((String) args[0], args[1]);
-			return null;
-		});
 		HttpServletRequest request = fake(HttpServletRequest.class, (proxy, method, args) -> {
 			if (method.getName().equals("getMethod")) return "POST";
 			if (method.getName().equals("getParameter")) return fields.get(args[0]);
@@ -390,7 +386,6 @@ class FrontControllerTest {
 	/** A restart loses the sessions, but not the cookies of the browser. */
 	private void restartServer() {
 		session.clear();
-		newSession = true;
 	}
 
 	@Test
@@ -465,5 +460,24 @@ class FrontControllerTest {
 		assertEquals("", reply.cookie.getValue());
 		restartServer();
 		assertRefused(409, post("func", "redraw"));
+	}
+
+	/** Two requests of one browser must not change the game at the same time, for example after a double click. */
+	@Test
+	void requestsOfOneSessionTakeTurns() throws Exception {
+		post("func", "setSetting", "para", PARA);
+		Thread second = new Thread(() -> {
+			try {
+				post("func", "undo");
+			} catch (Exception ex) {
+				throw new IllegalStateException(ex);
+			}
+		});
+		synchronized (httpSession) {
+			second.start();
+			while (second.getState() != Thread.State.BLOCKED && second.getState() != Thread.State.TERMINATED) Thread.sleep(1);
+			assertEquals(Thread.State.BLOCKED, second.getState());
+		}
+		second.join();
 	}
 }
