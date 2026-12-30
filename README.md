@@ -82,7 +82,7 @@ Docker のほかに、`jq` と Python 3 を使います。
 
 | ブランチ | 反映先 |
 |---|---|
-| `develop` | [開発環境](https://reversi4colorjava-dev.onrender.com/) |
+| `develop` | [API ドキュメント](https://yuta-yoshinaga.github.io/reversi4colorjava/) |
 | `master` | [本番環境](https://reversi4colorjava.onrender.com/)。[Release](https://github.com/yuta-yoshinaga/reversi4colorjava/releases) も作られます |
 
 画面の更新は自動で Pull Request になり、マージは人が行います。
