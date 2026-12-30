@@ -49,7 +49,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - `testReversiPlayCpu`, `testReset`, and `testGetNextCol` in `ReversiPlayTest.java` set `flag = true` and then assert it. They fail only when the call throws, but they still count toward coverage. Do not rely on them as a check of behavior.
 - Keep tests deterministic. Use `ReversiPlay.setR` when a test needs a fixed random source.
 - `ReversiPlayGameTest` checks complete games against an independent implementation of the rules.
-- Aim for at least 80% line coverage for each model class changed. Do not lower the target.
+- Aim for at least 80% line coverage for each model class changed. Do not lower the target. `ReversiConst` holds only constants, so `coverage-gate` always reports 0% for it and exits 1 when it changes; check that every other class passes.
 
 ## File care
 
