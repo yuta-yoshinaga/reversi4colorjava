@@ -3,7 +3,7 @@ globs: ["**/*.java"]
 ---
 # Java Development Rules
 
-- Use Java 8 syntax and APIs only.
+- Use Java 25 syntax and APIs.
 - Run tests with `scripts/test.sh`; Java and Maven run through Docker.
 - Add a failing test first, then make the smallest change that passes.
 - Keep tests deterministic. CPU moves use `Random`; `ReversiPlay.setR` can replace it.

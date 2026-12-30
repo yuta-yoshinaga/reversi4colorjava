@@ -1,32 +1,92 @@
-# Reversi4colorJava
-リバーシアルゴリズムをJavaで実装
+# Reversi4ColorJava
 
-## Description
-リバーシのアルゴリズムをJavaで実装したプロジェクトです。
-フロントエンドからクリックされたマスの座標を通知されると、そのマスに置けるか否か、置いた結果のマス状況などをレスポンスするようにサーバーサイドが実装されています。
-マスの状況はセッションに保存されており、フロントエンドのGUI設定などはWeb Storageに保存されて、ゲーム開始時にフロントエンドからサーバーへ通知されます。
+[![CI](https://github.com/yuta-yoshinaga/reversi4colorjava/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/yuta-yoshinaga/reversi4colorjava/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yuta-yoshinaga/reversi4colorjava)](https://github.com/yuta-yoshinaga/reversi4colorjava/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Usage
-### Install
+黒・白・青・赤の 4 色で競う、ブラウザで遊べるリバーシです。ルールの判定と CPU の思考は、Java で書いたサーバーが行います。
+
+**[遊んでみる](https://reversi4colorjava.onrender.com/)**（しばらくアクセスがないとサーバーが止まるため、最初の表示に時間がかかることがあります。対局の途中なら、サーバーが止まっても続きから遊べます）
+
+<img src="docs/images/board.png" alt="対局中の画面" width="480">
+
+## できること
+
+- CPU 3 人との対戦（弱い・普通・やや強い・強い、1〜4 番手を選択）と、1 台での四人対戦
+- 6×6、8×8、10×10、12×12、14×14、16×16 の盤
+- 置ける場所と、裏返せる石の数の表示（アシストモード）
+- キーボードでの操作。盤の上では矢印キーで動き、Enter で石を置きます
+- ゲームの速さと、終了時のアニメーションの切り替え
+- 石、マス、枠線の色と、テーマの変更
+- 最後に置かれた石の印
+- 「待った」と棋譜の表示
+- CPU の強さごとの戦績（ブラウザに保存されます。待ったを使った対局は数えません）
+
+設定はブラウザに保存されます。色、テーマ、アシスト、ゲームの速さ、終了アニメーションは、対局を続けたまま変えられます。ほかの設定を変えると、新しい対局が始まります。ページを再読み込みしても、続きから遊べます。
+
+## ルール
+
+手番は黒、白、青、赤の順です。置ける場所がない色は手番を飛ばします。全員が置けなくなったら対局終了です。石が最も多い色の勝ちです。
+
+## 動かし方
+
+Docker が必要です。Java や Maven を入れる必要はありません。
+
 ```sh
 git clone https://github.com/yuta-yoshinaga/reversi4colorjava.git
 cd reversi4colorjava
+docker build -t reversi4colorjava .
+docker run --rm -p 8080:8080 reversi4colorjava
 ```
 
-### Deploy
-本番: [https://reversi4colorjava.onrender.com](https://reversi4colorjava.onrender.com)  
-開発: [https://reversi4colorjava-dev.onrender.com](https://reversi4colorjava-dev.onrender.com)  
-[API Document](https://yuta-yoshinaga.github.io/reversi4colorjava/)
+<http://localhost:8080/> を開きます。初回はライブラリを取得するため、数分かかることがあります。
 
-## Future Releases
-TensorFlowを使って、AIの更新がしたい。
+## 仕組み
 
-## Contribution
-1. Fork it  
-2. Create your feature branch  
-3. Commit your changes  
-4. Push to the branch  
-5. Create new Pull Request
+ブラウザは、押されたマスの座標を `POST /FrontController` でサーバーに送ります。サーバーは石を置けるかを判定し、CPU の手まで進めて、描画の指示を JSON で返します。対局はサーバーのセッションに保存し、進行中の対局は cookie にも入れるので、サーバーが再起動しても続けられます。強い CPU は、乱数で最後まで打つ試し打ちの勝率で手を選びます。
 
-## License
+Java 25 で書いたサーブレットを、Tomcat 10.1 で動かしています。
+
+| 場所 | 役割 |
+|---|---|
+| `src/.../reversi4color/controller/` | リクエストの解釈と、描画の指示の作成 |
+| `src/.../reversi4color/model/` | リバーシのルール、対局の進行、CPU、設定 |
+| `src/.../reversi4color/test/` | テスト |
+| `WebContent/` | 画面（HTML、CSS、jQuery）。[reversigo](https://github.com/yuta-yoshinaga/reversigo) と共通で、直すときは reversigo 側を直します |
+| `scripts/` | 開発用のコマンド |
+
+クラスの説明は [API ドキュメント](https://yuta-yoshinaga.github.io/reversi4colorjava/)にあります。
+
+## 2 色の版
+
+2 色のリバーシ版もあります。
+
+[Java](https://github.com/yuta-yoshinaga/reversijava) ／ [Go](https://github.com/yuta-yoshinaga/reversigo) ／ [Ruby](https://github.com/yuta-yoshinaga/reversiruby) ／ [PHP](https://github.com/yuta-yoshinaga/reversiphp) ／ [Python](https://github.com/yuta-yoshinaga/ReversiPython) ／ [Node.js](https://github.com/yuta-yoshinaga/reversinodejs) ／ [ASP.NET Core](https://github.com/yuta-yoshinaga/ReversiAspDotNetCore)
+
+4 色の PHP 版: [reversi4colorphp](https://github.com/yuta-yoshinaga/reversi4colorphp)
+
+## 開発
+
+Docker のほかに、`jq` と Python 3 を使います。
+
+| コマンド | 内容 |
+|---|---|
+| `scripts/test.sh` | テスト。`scripts/test.sh ReversiTest` のようにクラス名を渡すと、そのクラスだけを実行 |
+| `scripts/check.sh` | Java 25 でのテストと、開発用フックのテストを並列で実行 |
+| `scripts/smoke-image.sh reversi4colorjava` | 作ったイメージで対局できるかの確認 |
+| `scripts/shared-page.sh check` | 画面が reversigo の版と一致するかの確認（ネットワークが必要） |
+
+ソースの解説は [API ドキュメント](https://yuta-yoshinaga.github.io/reversi4colorjava/)をご覧ください。`develop` へのマージ後に自動で更新されます。
+
+ほかのコマンドと開発の決まりは [CLAUDE.md](CLAUDE.md) にあります。変更は `develop` 向けの Pull Request で送ってください。
+
+| ブランチ | 反映先 |
+|---|---|
+| `develop` | [開発環境](https://reversi4colorjava-dev.onrender.com/) |
+| `master` | [本番環境](https://reversi4colorjava.onrender.com/)。[Release](https://github.com/yuta-yoshinaga/reversi4colorjava/releases) も作られます |
+
+画面の更新は自動で Pull Request になり、マージは人が行います。
+
+## ライセンス
+
 [MIT](LICENSE)
