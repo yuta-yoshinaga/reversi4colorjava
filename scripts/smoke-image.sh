@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check the page, session game flow, cache headers, and shutdown.
+# Check the shared page, session game flow, cache headers, and shutdown.
 # Usage: smoke-image.sh <image>
 set -euo pipefail
 
@@ -16,21 +16,23 @@ cleanup() {
 trap cleanup EXIT
 fail() { echo "smoke-image: $1" >&2; exit 1; }
 
-# Render replaces /tmp when it starts the image, so files put there are lost.
 id=$(docker run -d --tmpfs /tmp:mode=1777 --memory=512m --cpus=0.5 -p 127.0.0.1::8080 "$image")
 base="http://$(docker port "$id" 8080/tcp | head -n 1)"
 cookie=$(mktemp)
 get_with_retry() { curl -fsS --max-time 10 --retry 10 --retry-delay 1 --retry-all-errors "$@"; }
 
 page=$(get_with_retry -c "$cookie" -b "$cookie" "$base/")
-[[ $page == *reversi_field* ]] || fail 'root page contains reversi_field'
+[[ $page == *'Reversi.start('* ]] || fail 'root page contains Reversi.start'
+[[ $page == *'players: 4'* ]] || fail 'root page configures four players'
 script_headers=$(mktemp)
-script=$(curl -fsS --max-time 10 -D "$script_headers" "$base/js/func.min.js")
-[[ $script == *reversiPlay* ]] || fail 'js/func.min.js contains reversiPlay'
+script=$(curl -fsS --max-time 10 -D "$script_headers" "$base/js/func.js")
+[[ $script == *reversiPlay* ]] || fail 'js/func.js contains reversiPlay'
+markup=$(curl -fsS --max-time 10 "$base/js/markup.js")
+[[ $markup == *reversi_field* ]] || fail 'js/markup.js contains reversi_field'
 [[ $(curl -sSI --max-time 10 "$base/" | tr -d '\r' | grep -i '^cache-control:' | tail -n 1) == 'Cache-Control: no-cache' ]] || fail 'root has Cache-Control: no-cache'
-grep -qi '^cache-control: no-cache' "$script_headers" || fail 'js/func.min.js has Cache-Control: no-cache'
+grep -qi '^cache-control: no-cache' "$script_headers" || fail 'js/func.js has Cache-Control: no-cache'
 last_modified=$(tr -d '\r' < "$script_headers" | awk 'BEGIN{IGNORECASE=1} /^Last-Modified:/ {sub(/^[^:]*: /, ""); print; exit}')
-[[ -n $last_modified && $last_modified != *'1980'* ]] || fail 'js/func.min.js Last-Modified is not 1980'
+[[ -n $last_modified && $last_modified != *'1980'* ]] || fail 'js/func.js Last-Modified is not 1980'
 rm -f "$script_headers"
 
 fresh=$(mktemp)
@@ -61,7 +63,7 @@ local_status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -c "$cookie
 play=$(curl -fsS --max-time 10 -c "$cookie" -b "$cookie" -d 'func=reversiPlay&y=1&x=3' "$base/FrontController")
 [[ $play == *'[SUCCESS]'* && $play == *DrawSingle* ]] || fail 'the first move y=1 x=3 succeeds and draws'
 invalid=$(curl -fsS --max-time 10 -c "$cookie" -b "$cookie" -d 'func=reversiPlay&y=1&x=3' "$base/FrontController")
-[[ $invalid == *'そのマスには置けません'* ]] || fail 'repeated move is refused'
+[[ $invalid == *'そのマスには置けません'* ]] || fail 'repeated move y=1 x=3 is refused'
 
 start_time=$(date +%s)
 docker stop --time 10 "$id" >/dev/null
