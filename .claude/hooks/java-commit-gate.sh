@@ -89,13 +89,15 @@ if [[ $mode == compound ]]; then
       changed+=$'\n'
     fi
   done < <(printf '%s\n' "$parsed" | tail -n +2)
-  if printf '%s\n' "$changed" | grep -qE '(^|/)([^/]+\.java|pom\.xml)$'; then
+  # No pipe into grep -q: it leaves at the first match, and pipefail turns the writer's broken pipe into "no match".
+  if grep -qE '(^|/)([^/]+\.java|pom\.xml)$' <<<"$changed"; then
     jq -nc '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:"Blocked: Java changes require staging first. Run git add first, then run git commit by itself."}}'
   else echo '{}'; fi
   exit 0
 fi
 IFS=$'\t' read -r _ target <<<"$parsed"
-if ! git -C "$target" -c core.fsmonitor=false diff --cached --name-only | grep -qE '(^|/)([^/]+\.java|pom\.xml)$'; then echo '{}'; exit 0; fi
+staged=$(git -C "$target" -c core.fsmonitor=false diff --cached --name-only)
+if ! grep -qE '(^|/)([^/]+\.java|pom\.xml)$' <<<"$staged"; then echo '{}'; exit 0; fi
 
 deny() { jq -nc --arg reason "$1" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:$reason}}'; }
 if ! command -v docker >/dev/null 2>&1; then deny 'Blocked: docker is required to run the staged Java tests.'; exit 0; fi
