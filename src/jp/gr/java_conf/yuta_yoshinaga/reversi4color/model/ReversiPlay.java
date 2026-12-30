@@ -42,7 +42,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				Reversi getmReversi()
 	///	@return			Reversi mReversi
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -54,9 +53,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmReversi(Reversi mReversi)
-	///	@param[in]		Reversi mReversi
-	///	@return			ありません
+	///	@param[in]		mReversi	リバーシクラス
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -67,7 +64,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiSetting getmSetting()
 	///	@return			ReversiSetting mSetting
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -79,9 +75,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmSetting(ReversiSetting mSetting)
-	///	@param[in]		ReversiSetting mSetting
-	///	@return			ありません
+	///	@param[in]		mSetting	リバーシ設定クラス
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -92,7 +86,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmCurColor()
 	///	@return			int mCurColor
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -104,9 +97,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmCurColor(int mCurColor)
-	///	@param[in]		int mCurColor
-	///	@return			ありません
+	///	@param[in]		mCurColor	現在の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -117,7 +108,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiPoint[] getmCpu()
 	///	@return			ReversiPoint[] mCpu
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -129,9 +119,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmCpu(ReversiPoint[] mCpu)
-	///	@param[in]		ReversiPoint[] mCpu
-	///	@return			ありません
+	///	@param[in]		mCpu	CPU用ワーク
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -142,7 +130,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiPoint[] getmEdge()
 	///	@return			ReversiPoint[] mEdge
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -154,9 +141,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmEdge(ReversiPoint[] mEdge)
-	///	@param[in]		ReversiPoint[] mEdge
-	///	@return			ありません
+	///	@param[in]		mEdge	CPU用角マスワーク
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -167,7 +152,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmGameEndSts()
 	///	@return			int mGameEndSts
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -179,9 +163,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmGameEndSts(int mGameEndSts)
-	///	@param[in]		int mGameEndSts
-	///	@return			ありません
+	///	@param[in]		mGameEndSts	ゲーム終了ステータス
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -192,7 +174,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getmPlayLock()
 	///	@return			int mPlayLock
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -204,9 +185,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmPlayLock(int mPlayLock)
-	///	@param[in]		int mPlayLock
-	///	@return			ありません
+	///	@param[in]		mPlayLock	プレイロック
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -217,7 +196,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				Random getR()
 	///	@return			Random r
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -229,9 +207,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setR(Random r)
-	///	@param[in]		Random r
-	///	@return			ありません
+	///	@param[in]		r	乱数
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -242,7 +218,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				ReversiPlayDelegate getmDelegate()
 	///	@return			ReversiPlayDelegate mDelegate
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -254,9 +229,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmDelegate(ReversiPlayDelegate mDelegate)
-	///	@param[in]		ReversiPlayDelegate mDelegate
-	///	@return			ありません
+	///	@param[in]		mDelegate	デリゲート
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -267,7 +240,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				CallbacksJson getmCallbacks()
 	///	@return			CallbacksJson mCallbacks
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -279,9 +251,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setmCallbacks(CallbacksJson mCallbacks)
-	///	@param[in]		CallbacksJson mCallbacks
-	///	@return			ありません
+	///	@param[in]		mCallbacks	コールバック
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -292,8 +262,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			コンストラクタ
-	///	@fn				ReversiPlay()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -318,10 +286,8 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			リバーシプレイ
-	///	@fn				void reversiPlay(int y, int x)
-	///	@param[in]		int y			Y座標
-	///	@param[in]		int x			X座標
-	///	@return			ありません
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -361,10 +327,8 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			リバーシプレイサブ
-	///	@fn				void reversiPlaySub(int cpuEna, int tmpCol)
-	///	@param[in]		int cpuEna
-	///	@param[in]		int tmpCol
-	///	@return			ありません
+	///	@param[in]		cpuEna	CPU有効フラグ
+	///	@param[in]		tmpCol	一時色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -428,8 +392,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			勝者の取得。最多の色が複数あるときは、プレイヤーの色、番号の小さい色の順に選ぶ
-	///	@fn				int winner(int player)
-	///	@param[in]		int player		CPU対戦のプレイヤーの色。四人対戦は0
+	///	@param[in]		player	CPU対戦のプレイヤーの色。四人対戦は0
 	///	@return			勝者の色。4色とも同数なら0
 	///
 	////////////////////////////////////////////////////////////////////////////////
@@ -455,7 +418,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			各プレイヤーのコマ数の文字列の取得
-	///	@fn				String score()
 	///	@return			コマ数の文字列
 	///
 	////////////////////////////////////////////////////////////////////////////////
@@ -528,10 +490,9 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			リバーシプレイコンピューター
-	///	@fn				int reversiPlayCpu(int color, int cpuEna, int move)
-	///	@param[in]		int color		CPU色
-	///	@param[in]		int cpuEna		CPU有効フラグ
-	///	@param[in]		int move		1 回の応答の中で CPU が打った手の数
+	///	@param[in]		color	CPU色
+	///	@param[in]		cpuEna	CPU有効フラグ
+	///	@param[in]		move	1 回の応答の中で CPU が打った手の数
 	///	@return			1 : コマを置いた 0 : 置いていない
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -623,9 +584,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			マス描画更新
-	///	@fn				void drawUpdate(int assist)
-	///	@param[in]		int assist	アシスト設定
-	///	@return			ありません
+	///	@param[in]		assist	アシスト設定
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -683,8 +642,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			リセット処理
-	///	@fn				void reset()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -718,8 +675,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			次の色取得
-	///	@fn				int getNextCol(int color)
-	///	@param[in]		int color	現在の色
+	///	@param[in]		color	現在の色
 	///	@return			次の色
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -737,8 +693,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			次にコマを置ける色の取得。置けない色は飛ばす
-	///	@fn				int nextPlayable(int color)
-	///	@param[in]		int color		今の色
+	///	@param[in]		color	今の色
 	///	@return			次の色。どの色も置けないときは0
 	///
 	////////////////////////////////////////////////////////////////////////////////
@@ -753,7 +708,6 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲーム終了アニメーション
-	///	@fn				int gameEndAnimExec()
 	///	@return			ウェイト時間
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -871,9 +825,9 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief 設定と着手から進行中の対局を復元。続けられない値なら IllegalArgumentException
-	/// @param[in] setting 対局設定
-	/// @param[in] moves 着手 {y, x} の一覧
-	/// @param[in] undone 待ったを使ったか
+	/// @param[in] setting	対局設定
+	/// @param[in] moves	着手 {y, x} の一覧
+	/// @param[in] undone	待ったを使ったか
 	/// @return 復元した対局
 	public static ReversiPlay restore(ReversiSetting setting, int[][] moves, boolean undone)
 	{
@@ -923,7 +877,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief 最初の盤から着手を打ち直す
-	/// @param[in] moves 着手 {y, x} の一覧
+	/// @param[in] moves	着手 {y, x} の一覧
 	/// @return 次の手番。打てない手があれば REVERSI_STS_NONE
 	private int replay(int[][] moves)
 	{
@@ -951,8 +905,8 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief プレイヤーの着手を進め、着手の一覧を送信
-	/// @param[in] y Y 座標
-	/// @param[in] x X 座標
+	/// @param[in] y	Y 座標
+	/// @param[in] x	X 座標
 	public void play(int y, int x)
 	{
 		this.reversiPlay(y, x);
@@ -969,10 +923,8 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			描画メッセージ送信
-	///	@fn				void sendDrawMsg(int y, int x)
-	///	@param[in]		int y			Y座標
-	///	@param[in]		int x			X座標
-	///	@return			ありません
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -988,10 +940,8 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			情報描画メッセージ送信
-	///	@fn				void sendDrawInfoMsg(int y, int x)
-	///	@param[in]		int y			Y座標
-	///	@param[in]		int x			X座標
-	///	@return			ありません
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -1007,10 +957,8 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			メッセージ
-	///	@fn				void execMessage(int what, Object obj)
-	///	@param[in]		int what
-	///	@param[in]		Object obj
-	///	@return			ありません
+	///	@param[in]		what	対象項目
+	///	@param[in]		obj	対象オブジェクト
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -1106,10 +1054,8 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			メッセージダイアログ
-	///	@fn				void ViewMsgDlgLocal(String title , String msg)
-	///	@param[in]		String title	タイトル
-	///	@param[in]		String msg		メッセージ
-	///	@return			ありません
+	///	@param[in]		title	タイトル
+	///	@param[in]		msg	メッセージ
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -1121,13 +1067,11 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			1マス描画
-	///	@fn				void DrawSingleLocal(int y, int x, int sts, int bk, String text)
-	///	@param[in]		int y		Y座標
-	///	@param[in]		int x		X座標
-	///	@param[in]		int sts		ステータス
-	///	@param[in]		int bk		背景
-	///	@param[in]		String text	テキスト
-	///	@return			ありません
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
+	///	@param[in]		sts	ステータス
+	///	@param[in]		bk	背景
+	///	@param[in]		text	テキスト
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -1139,9 +1083,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			現在の色メッセージ
-	///	@fn				void CurColMsgLocal(String text)
-	///	@param[in]		String text	テキスト
-	///	@return			ありません
+	///	@param[in]		text	テキスト
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -1153,9 +1095,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			現在のステータスメッセージ
-	///	@fn				void CurStsMsgLocal(String text)
-	///	@param[in]		String text	テキスト
-	///	@return			ありません
+	///	@param[in]		text	テキスト
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -1167,9 +1107,7 @@ public class ReversiPlay implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ウェイト
-	///	@fn				void WaitLocal(int time)
-	///	@param[in]		int time	ウェイト時間(msec)
-	///	@return			ありません
+	///	@param[in]		time	ウェイト時間(msec)
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///

@@ -28,8 +28,8 @@ public class ReversiSearch {
 	private int tries;
 
 	/// @brief 今の盤面から始める。
-	/// @param[in] stones 上の行から順に並べた石
-	/// @param[in] size 盤の一辺
+	/// @param[in] stones	上の行から順に並べた石
+	/// @param[in] size	盤の一辺
 	public ReversiSearch(int[] stones, int size) {
 		this.size = size;
 		this.width = size + 2;
@@ -42,8 +42,8 @@ public class ReversiSearch {
 	}
 
 	/// @brief レベルに応じて試すマスの数を返す。
-	/// @param[in] level CPU の強さ
-	/// @param[in] move 1 回の応答の中で CPU が打った手の数。人が続けて飛ばされても応答が遅くならないように減らす
+	/// @param[in] level	CPU の強さ
+	/// @param[in] move	1 回の応答の中で CPU が打った手の数。人が続けて飛ばされても応答が遅くならないように減らす
 	/// @return 試すマスの数
 	public static int budget(int level, int move) {
 		int tries = level == ReversiConst.DEF_TYPE_HARD ? HARD_TRIES : FAIR_TRIES;
@@ -51,10 +51,10 @@ public class ReversiSearch {
 	}
 
 	/// @brief 勝率が最も高い手を選ぶ。
-	/// @param[in] moves 置けるマス
-	/// @param[in] color 手番の色
-	/// @param[in] random 乱数
-	/// @param[in] budget 試すマスの数。超えたら終える
+	/// @param[in] moves	置けるマス
+	/// @param[in] color	手番の色
+	/// @param[in] random	乱数
+	/// @param[in] budget	試すマスの数。超えたら終える
 	/// @return 選んだマス
 	public int best(int[] moves, int color, Random random, int budget) {
 		int[] points = new int[moves.length];
@@ -70,16 +70,16 @@ public class ReversiSearch {
 	}
 
 	/// @brief 盤のマスを番兵付きの位置に変える。
-	/// @param[in] square 盤のマス
+	/// @param[in] square	盤のマス
 	/// @return 番兵付きの位置
 	private int at(int square) {
 		return (square / size + 1) * width + square % size + 1;
 	}
 
 	/// @brief 1 手打ってから、全員が乱数で最後まで打つ。
-	/// @param[in] first 最初に打つ位置
-	/// @param[in] own 最初に打つ色
-	/// @param[in] random 乱数
+	/// @param[in] first	最初に打つ位置
+	/// @param[in] own	最初に打つ色
+	/// @param[in] random	乱数
 	/// @return 単独の 1 位なら 2、1 位を分け合えば 1、ほかは 0
 	private int playout(int first, int own, Random random) {
 		System.arraycopy(start, 0, board, 0, board.length);
@@ -103,9 +103,9 @@ public class ReversiSearch {
 	}
 
 	/// @brief 空いているマスを乱数の位置から順に試し、最初に置けたマスへ打つ。
-	/// @param[in] left 空いているマスの数
-	/// @param[in] color 手番の色
-	/// @param[in] random 乱数
+	/// @param[in] left	空いているマスの数
+	/// @param[in] color	手番の色
+	/// @param[in] random	乱数
 	/// @return 打ったマスの番号。置けなければ -1
 	private int choose(int left, int color, Random random) {
 		tries++;
@@ -119,8 +119,8 @@ public class ReversiSearch {
 	}
 
 	/// @brief 石を置いて反転する。
-	/// @param[in] at 番兵付きの位置
-	/// @param[in] color 手番の色
+	/// @param[in] at	番兵付きの位置
+	/// @param[in] color	手番の色
 	/// @return 置けたかどうか
 	private boolean play(int at, int color) {
 		boolean turned = false;
@@ -138,7 +138,7 @@ public class ReversiSearch {
 	}
 
 	/// @brief 終わった盤面の成績を数える。
-	/// @param[in] own 数える色
+	/// @param[in] own	数える色
 	/// @return 単独の 1 位なら 2、1 位を分け合えば 1、ほかは 0
 	private int points(int own) {
 		int[] stones = new int[ReversiConst.REVERSI_STS_MAX + 1];

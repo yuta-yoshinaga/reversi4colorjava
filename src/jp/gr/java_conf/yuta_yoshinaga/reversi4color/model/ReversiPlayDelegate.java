@@ -40,7 +40,7 @@ public class ReversiPlayDelegate implements Serializable
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			メッセージダイアログ
 	///	@param[in]		title	タイトル
-	///	@param[in]		msg		メッセージ
+	///	@param[in]		msg	メッセージ
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -53,10 +53,10 @@ public class ReversiPlayDelegate implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			1マス描画
-	///	@param[in]		y		Y座標
-	///	@param[in]		x		X座標
-	///	@param[in]		sts		ステータス
-	///	@param[in]		bk		背景
+	///	@param[in]		y	Y座標
+	///	@param[in]		x	X座標
+	///	@param[in]		sts	ステータス
+	///	@param[in]		bk	背景
 	///	@param[in]		text	テキスト
 	///	@return			FuncsJson
 	///	@author			Yuta Yoshinaga
@@ -131,8 +131,8 @@ public class ReversiPlayDelegate implements Serializable
 	}
 
 	/// @brief 着手履歴
-	/// @param[in] moves 着手一覧
-	/// @param[in] canUndo 待った可能フラグ
+	/// @param[in] moves	着手一覧
+	/// @param[in] canUndo	待った可能フラグ
 	/// @return FuncsJson
 	public FuncsJson Moves(String moves, boolean canUndo)
 	{

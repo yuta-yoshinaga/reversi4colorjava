@@ -52,6 +52,11 @@ class ReversiPlayGameTest {
 			return all;
 		}
 
+		/** Checks whether a board coordinate is inside the board.
+		 * @param y row coordinate
+		 * @param x column coordinate
+		 * @return true when the coordinate is inside the board
+		 */
 		private boolean inside(int y, int x) {
 			return y >= 0 && x >= 0 && y < size && x < size;
 		}

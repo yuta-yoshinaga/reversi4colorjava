@@ -45,6 +45,7 @@ class ReversiEventsTest {
 		System.setOut(out);
 	}
 
+	/** Captures the visible game state produced by callbacks. */
 	private static class Page {
 		final ReversiPlay play = new ReversiPlay();
 		final int size;
@@ -148,6 +149,7 @@ class ReversiEventsTest {
 			assertEquals(history.toString(), moves, name);
 		}
 
+		/** Coordinates of the most recent move. */
 		private String lastPlayed = "-1,-1";
 	}
 

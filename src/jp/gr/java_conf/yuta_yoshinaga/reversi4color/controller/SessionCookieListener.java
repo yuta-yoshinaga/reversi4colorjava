@@ -12,7 +12,7 @@ import jakarta.servlet.annotation.WebListener;
 public class SessionCookieListener implements ServletContextListener {
 	////////////////////////////////////////////////////////////////////////////////
 	/// @brief セッション Cookie の保護属性を設定する
-	/// @param[in] event サーブレットコンテキストイベント
+	/// @param[in] event	サーブレットコンテキストイベント
 	@Override
 	public void contextInitialized(ServletContextEvent event) {
 		SessionCookieConfig config = event.getServletContext().getSessionCookieConfig();

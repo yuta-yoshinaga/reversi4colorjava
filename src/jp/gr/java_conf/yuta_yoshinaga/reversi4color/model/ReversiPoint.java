@@ -31,7 +31,6 @@ public class ReversiPoint implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getX()
 	///	@return			int x
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -43,9 +42,7 @@ public class ReversiPoint implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setX(int x)
-	///	@param[in]		int x
-	///	@return			ありません
+	///	@param[in]		x	X座標
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -56,7 +53,6 @@ public class ReversiPoint implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			ゲッター
-	///	@fn				int getY()
 	///	@return			int y
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
@@ -68,9 +64,7 @@ public class ReversiPoint implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			セッター
-	///	@fn				void setY(int y)
-	///	@param[in]		int y
-	///	@return			ありません
+	///	@param[in]		y	Y座標
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
@@ -81,8 +75,6 @@ public class ReversiPoint implements Serializable
 
 	////////////////////////////////////////////////////////////////////////////////
 	///	@brief			コンストラクタ
-	///	@fn				public ReversiPoint()
-	///	@return			ありません
 	///	@author			Yuta Yoshinaga
 	///	@date			2018.04.01
 	///
