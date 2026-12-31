@@ -10,6 +10,11 @@
   "vulnerabilityAlerts": { "enabled": false },
   "packageRules": [
     {
+      "description": "Maven Central limits Renovate's requests (429), so look up versions in Google's mirror; builds still use Maven Central",
+      "matchDatasources": ["maven"],
+      "registryUrls": ["https://maven-central.storage-download.googleapis.com/maven2/"]
+    },
+    {
       "description": "Group small updates to reduce pull requests",
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
       "groupName": "non-major updates",
