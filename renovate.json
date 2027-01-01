@@ -3,6 +3,25 @@
   "extends": ["github>yuta-yoshinaga/repo-standards", "docker:pinDigests", ":semanticCommitTypeAll(chore)"],
   "baseBranchPatterns": ["develop"],
   "automerge": false,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the Doxygen release tag",
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/api-docs\\.yml$/"],
+      "matchStrings": ["DOXYGEN_TAG:\\s*(?<currentValue>Release_\\d+_\\d+_\\d+)"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "doxygen/doxygen",
+      "versioningTemplate": "regex:^Release_(?<major>\\d+)_(?<minor>\\d+)_(?<patch>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the Java version in the build files",
+      "managerFilePatterns": ["/^pom\\.xml$/", "/^scripts\\/mvn\\.sh$/"],
+      "matchStrings": ["<release>(?<currentValue>\\d+)</release>", "jdk=(?<currentValue>\\d+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "eclipse-temurin"
+    }
+  ],
   "packageRules": [
     {
       "description": "Maven Central limits Renovate's requests (429), so look up versions in Google's mirror; builds still use Maven Central",
@@ -33,11 +52,34 @@
       "allowedVersions": "<6.1"
     },
     {
-      "description": "A new JDK line also changes pom.xml and scripts/mvn.sh",
+      "description": "Treat Maven image JDK tags as Java versions",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["eclipse-temurin", "maven"],
+      "matchPackageNames": ["maven"],
+      "versioning": "regex:^3-eclipse-temurin-(?<major>\\d+)$"
+    },
+    {
+      "description": "Update Doxygen releases",
+      "matchDepNames": ["doxygen/doxygen"],
+      "groupName": "Doxygen",
+      "groupSlug": "doxygen",
+      "automerge": false,
+      "prBodyNotes": ["Update DOXYGEN_SHA256 in .github/workflows/api-docs.yml by hand; otherwise Build API Docs fails."]
+    },
+    {
+      "description": "Only JDK versions with long-term support; every file that names the version changes in one pull request",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["eclipse-temurin", "maven", "java-jdk"],
+      "allowedVersions": "/^(?:3-eclipse-temurin-)?(?:25|29|33|37|41|45)(?:[.-]|$)/"
+    },
+    {
+      "description": "Every file that names the version changes in one pull request",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["eclipse-temurin", "maven", "java-jdk"],
       "matchUpdateTypes": ["major"],
-      "enabled": false
+      "groupName": "JDK",
+      "groupSlug": "jdk",
+      "automerge": false,
+      "prBodyNotes": ["Update the JDK number by hand in README.md, CLAUDE.md, .claude and .agents; this pull request changes the build files only."]
     }
   ]
 }
