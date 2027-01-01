@@ -21,6 +21,8 @@ scripts/shared-page.sh sync <tag>    # copy a reversigo shared page release
 scripts/shared-page.sh check         # compare with scripts/shared-page.version
 scripts/hooks-test.sh                # after editing .claude/ or .agents/
 scripts/smoke-image.sh <image>       # check that a built image serves a game
+scripts/browser-test.sh <image>      # run reversigo's live browser test (clone reversigo first)
+scripts/verify-deploy.sh <url> <sha> # wait for the matching production deploy
 scripts/check.sh                     # Java and hook tests in parallel
 ```
 
@@ -37,6 +39,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - EASY and NOR CPU moves use rules; FAIR and HARD CPU moves use ReversiSearch playouts. ReversiSearch uses a fixed number of tries regardless of board size to keep response times bounded. When changing CPU strength, pass the ordering test in `ReversiSearchTest`: each level must win more than 25% against three CPUs one level below. `ReversiPlay.setR` can replace the random source for a test.
 - The page is a copy of reversigo in `WebContent/` and starts with `players: 4`. To change the page, update reversigo and run `scripts/shared-page.sh sync <tag>`.
 - Render runs the root `Dockerfile` in the service `reversi4colorjava`, deployed from `master`. There is no development site, so try a change in the local image before a release: `docker run --rm -p 8080:8080 reversi4colorjava`. Active games are restored from the `reversi-game` cookie after deployments and free-plan sleeps. When changing `Dockerfile`, run `docker build -t reversi4colorjava .` and `scripts/smoke-image.sh reversi4colorjava`.
+- `GET /version` returns `RENDER_GIT_COMMIT` (or `unknown`) without a session. `.github/workflows/verify-deploy.yml` checks production after master pushes and daily; `scripts/verify-deploy.sh` accepts an older deployment when the Render Build Filter files are unchanged. The image CI job also runs `scripts/browser-test.sh` using reversigo’s pinned `e2e/live.js`.
 - The Render service has these Build Filters: `Dockerfile`, `.dockerignore`, `pom.xml`, `src/**`, and `WebContent/**`. A push that changes none of these does not deploy, and Render reports no error. `render services update` removes Build Filters not named in the command, so always pass `--health-check-path /` and every `--build-filter-path`, and compare the settings before and after. When the image starts to use another file, add its path to the service and to this list.
 
 ## Testing

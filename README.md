@@ -65,6 +65,12 @@ Java 25 で書いたサーブレットを、Tomcat 10.1 で動かしています
 
 4 色の PHP 版: [reversi4colorphp](https://github.com/yuta-yoshinaga/reversi4colorphp)
 
+PC に入れて遊ぶアプリもあります。
+
+2 色: [Electron（Windows・Mac・Linux）](https://github.com/yuta-yoshinaga/electron_reversi) ／ [WPF（Windows）](https://github.com/yuta-yoshinaga/reversiwpf) ／ [Windows Forms（Windows）](https://github.com/yuta-yoshinaga/reversiform)
+
+4 色: [Electron（Windows・Mac・Linux）](https://github.com/yuta-yoshinaga/electron_reversi4color) ／ [WPF（Windows）](https://github.com/yuta-yoshinaga/reversi4colorwpf) ／ [Windows Forms（Windows）](https://github.com/yuta-yoshinaga/reversi4colorform)
+
 ## 開発
 
 Docker のほかに、`jq` と Python 3 を使います。
