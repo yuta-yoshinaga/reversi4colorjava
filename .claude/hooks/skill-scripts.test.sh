@@ -133,7 +133,8 @@ exit 0
 DOCKER
 chmod +x "$TMP/bin/docker"
 check 'mvn uses init and exec' 0 env DOCKER_ARGS="$TMP/docker-args" XDG_CACHE_HOME="$TMP/cache" PATH="$TMP/bin:$PATH" bash "$ROOT/scripts/mvn.sh" validate
-grep -Fxq run "$TMP/docker-args" && grep -Fxq -- --init "$TMP/docker-args" && grep -Fxq -- --rm "$TMP/docker-args" && grep -Fxq maven:3-eclipse-temurin-25 "$TMP/docker-args" && [[ -d $TMP/cache/reversi4colorjava/m2-jdk25 ]] || { echo 'FAIL - Maven did not use the Java 25 image and cache'; FAIL=$((FAIL+1)); }
+jdk=$(sed -n 's/^jdk=//p' "$ROOT/scripts/mvn.sh")
+grep -Fxq run "$TMP/docker-args" && grep -Fxq -- --init "$TMP/docker-args" && grep -Fxq -- --rm "$TMP/docker-args" && grep -Fxq "maven:3-eclipse-temurin-$jdk" "$TMP/docker-args" && [[ -d $TMP/cache/reversi4colorjava/m2-jdk$jdk ]] || { echo 'FAIL - Maven did not use the configured Java image and cache'; FAIL=$((FAIL+1)); }
 
 # Interrupting check.sh must stop every process below it, including one that starts
 # while the tree is being stopped. The stand-in for the hook tests keeps starting some.
