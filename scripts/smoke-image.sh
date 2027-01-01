@@ -21,10 +21,20 @@ check_secure_headers() {
   tr -d '\r' < "$1" | grep -qix 'referrer-policy: same-origin' || fail "$2 has Referrer-Policy: same-origin"
 }
 
-id=$(docker run -d --tmpfs /tmp:mode=1777 --memory=512m --cpus=0.5 -p 127.0.0.1::8080 "$image")
+version=0123456789abcdef0123456789abcdef01234567
+id=$(docker run -d --tmpfs /tmp:mode=1777 --memory=512m --cpus=0.5 -e RENDER_GIT_COMMIT="$version" -p 127.0.0.1::8080 "$image")
 base="http://$(docker port "$id" 8080/tcp | head -n 1)"
 cookie=$(mktemp)
 get_with_retry() { curl -fsS --max-time 10 --retry 10 --retry-delay 1 --retry-all-errors "$@"; }
+version_body=$(get_with_retry "$base/version")
+[[ $version_body == "$version" ]] || fail '/version returns RENDER_GIT_COMMIT'
+version_headers=$(mktemp)
+curl -fsS --max-time 10 -D "$version_headers" -o /dev/null "$base/version"
+grep -qi '^content-type: text/plain;charset=utf-8' "$version_headers" || grep -qi '^content-type: text/plain; charset=utf-8' "$version_headers" || fail '/version has text/plain; charset=utf-8'
+grep -qi '^cache-control: no-store' "$version_headers" || fail '/version has Cache-Control: no-store'
+! grep -qi '^set-cookie:' "$version_headers" || fail '/version does not set a cookie'
+check_secure_headers "$version_headers" '/version'
+rm -f "$version_headers"
 
 page=$(get_with_retry -c "$cookie" -b "$cookie" "$base/")
 [[ $page == *'Reversi.start('* ]] || fail 'root page contains Reversi.start'
