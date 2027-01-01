@@ -15,7 +15,7 @@ This repository is a Java 25 web app for four-color Reversi, built with Maven an
 ```sh
 scripts/test.sh [Class | Class#method]
 scripts/mvn.sh <args>                # for example: scripts/mvn.sh clean verify
-scripts/shared-hooks.sh sync <sha>   # copy the shared hooks from go_trumpcards
+scripts/shared-hooks.sh sync <sha>   # copy the shared hooks from repo-standards
 scripts/shared-hooks.sh check        # compare with scripts/shared-hooks.conf
 scripts/shared-page.sh sync <tag>    # copy a reversigo shared page release
 scripts/shared-page.sh check         # compare with scripts/shared-page.version
@@ -56,7 +56,7 @@ scripts/check.sh                     # Java and hook tests in parallel
 - Line endings are mixed. `FrontController.java`, `ReversiPlay.java`, `ReversiConst.java`, `ReversiSetting.java`, `ReversiPlayTest.java`, `ReversiPointTest.java`, `ReversiHistoryTest.java`, `ReversiTest.java`, `CallbacksJsonTest.java`, `FuncsJsonTest.java`, and `ResJsonTest.java` use CRLF. Preserve the existing endings in each file.
 - `.github/workflows/api-docs.yml` generates API documentation from `Doxygen/Doxyfile.doxy` and publishes it to https://yuta-yoshinaga.github.io/reversi4colorjava/ on every push to `develop`. Pull requests only check that the documentation can be generated. Missing class, member, parameter, or return descriptions make generation fail. Do not commit generated `Doxygen/html/` files. Keep only README images in `docs/`.
 - `WebContent/{js,css,images,fonts}`, `manifest.json`, and `index.html` are copies of reversigo. Do not edit them by hand; use `scripts/shared-page.sh sync <tag>`.
-- The files listed in `.claude/hooks/shared-hooks.manifest` are copies of go_trumpcards, and CI fails when one differs. Do not edit them by hand. Fix them in go_trumpcards, then run `scripts/shared-hooks.sh sync <sha>` with a commit on its `develop` branch. Keep Java-specific checks in `java-commit-gate.sh`.
+- The files listed in `.claude/hooks/shared-hooks.manifest` are copies of repo-standards, and CI fails when one differs. Do not edit them by hand. Fix them in repo-standards, then run `scripts/shared-hooks.sh sync <sha>` with a commit on its `main` branch. Keep Java-specific checks in `java-commit-gate.sh`.
 
 ## Git workflow
 
