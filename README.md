@@ -47,6 +47,8 @@ docker run --rm -p 8080:8080 reversi4colorjava
 
 Java 25 で書いたサーブレットを、Tomcat 10.1 で動かしています。
 
+クラスの説明は [API ドキュメント](https://yuta-yoshinaga.github.io/reversi4colorjava/) で読めます。`develop` にマージするたびに更新されます。
+
 | 場所 | 役割 |
 |---|---|
 | `src/.../reversi4color/controller/` | リクエストの解釈と、描画の指示の作成 |
@@ -55,9 +57,7 @@ Java 25 で書いたサーブレットを、Tomcat 10.1 で動かしています
 | `WebContent/` | 画面（HTML、CSS、jQuery）。[reversigo](https://github.com/yuta-yoshinaga/reversigo) と共通で、直すときは reversigo 側を直します |
 | `scripts/` | 開発用のコマンド |
 
-クラスの説明は [API ドキュメント](https://yuta-yoshinaga.github.io/reversi4colorjava/)にあります。
-
-## 2 色の版
+## ほかの版
 
 2 色のリバーシ版もあります。
 
@@ -81,8 +81,6 @@ Docker のほかに、`jq` と Python 3 を使います。
 | `scripts/check.sh` | Java 25 でのテストと、開発用フックのテストを並列で実行 |
 | `scripts/smoke-image.sh reversi4colorjava` | 作ったイメージで対局できるかの確認 |
 | `scripts/shared-page.sh check` | 画面が reversigo の版と一致するかの確認（ネットワークが必要） |
-
-ソースの解説は [API ドキュメント](https://yuta-yoshinaga.github.io/reversi4colorjava/)をご覧ください。`develop` へのマージ後に自動で更新されます。
 
 ほかのコマンドと開発の決まりは [CLAUDE.md](CLAUDE.md) にあります。変更は `develop` 向けの Pull Request で送ってください。
 
